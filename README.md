@@ -8,9 +8,8 @@ for the project brief and `CONTENT_SCHEMA.md` for how content is written.
 
 The full core loop works end to end: era select → briefing → figure hub (with
 an optional town map) → dialogue → decision → outcome → historical reveal →
-reflection. `rev_1775_boycott` is the one scenario with real content;
-`zz_engine_stress_test` is a fixture for exercising edge cases in the engine,
-not a real era.
+reflection. There are two scenarios with real content: `rev_1775_boycott`
+(American Revolution) and `gilded_1892_homestead` (Gilded Age).
 
 A few things worth knowing before you touch styling or the hub screen:
 
