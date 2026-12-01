@@ -15,8 +15,13 @@
       "heading": "An Age of Unprecedented Wealth",
       "text": "Between the 1870s and 1900, the United States experienced rapid industrial growth and economic expansion. Railroads, steel, oil, and other industries transformed the American economy, allowing business leaders like Andrew Carnegie and John D. Rockefeller to accumulate enormous fortunes. However, this prosperity was not shared equally. While wealthy industrialists enjoyed growing power and influence, many working-class Americans struggled with low wages, long hours, and difficult working conditions.",
       "sources": [
-        "src_pbs"
-      ]
+        "src_pbs",
+        "src_carnegie_photo"
+      ],
+      "image": {
+        "src": "images/gilded_1892_homestead/carnegie-1913.jpg",
+        "alt": "A 1913 photograph of Andrew Carnegie as an old man, with white hair and a full white beard, wearing a dark suit and bow tie."
+      }
     },
     {
       "id": "gilded-age-2",
@@ -36,8 +41,13 @@
       "text": "Homestead is a mill town on the Monongahela River, a few miles from Pittsburgh. Its steel works belong to Carnegie Steel and employ about 3,800 men. Only about 750 of them, mostly the skilled workers, belong to the union: the Amalgamated Association of Iron and Steel Workers.",
       "sources": [
         "src_pbs",
+        "src_works_photo",
         "src_kings"
-      ]
+      ],
+      "image": {
+        "src": "images/gilded_1892_homestead/homestead-steel-works-1900s.jpg",
+        "alt": "A photograph of the Homestead Steel Works from a hillside, taken some years after the strike: workers' wooden houses in front, and long mill sheds with dozens of tall smokestacks along the river behind them."
+      }
     },
     {
       "id": "brief_deadline",
@@ -283,20 +293,23 @@
   "outcomes": {
     "outcome_compromise": {
       "title": "A deal, for now",
-      "text": "Imagined: this is not what happened. Mr. Frick is not pleased, but a short contract is signed and the furnaces stay lit. Pay holds steady. Mr. Whitcomb warns you that the real question, who controls the works, has only been put off, and the machines keep getting faster.",
-      "sources": []
+      "text": "Mr. Frick is not pleased, but a short contract is signed and the furnaces stay lit. Pay holds steady. Mr. Whitcomb warns you that the real question, who controls the works, has only been put off, and the machines keep getting faster.",
+      "sources": [],
+      "history": "different"
     },
     "outcome_hold": {
       "title": "Talks without end",
-      "text": "Imagined: this is not what happened. The works stay open while talks drag on into July. The men say the company is stalling; the company says the union is. Nobody is hurt, nobody is satisfied, and both sides start preparing for the next fight.",
-      "sources": []
+      "text": "The works stay open while talks drag on into July. The men say the company is stalling; the company says the union is. Nobody is hurt, nobody is satisfied, and both sides start preparing for the next fight.",
+      "sources": [],
+      "history": "different"
     },
     "outcome_lockout": {
       "title": "The gates close",
-      "text": "This is close to what really happened. The works are shut and the men are locked out. The town organizes to keep anyone new from getting in, and strikers watch the river day and night. On July 6, the company's hired guards arrive by barge, and the town meets them at the riverbank.",
+      "text": "The works are shut and the men are locked out. The town organizes to keep anyone new from getting in, and strikers watch the river day and night. On July 6, the company's hired guards arrive by barge, and the town meets them at the riverbank.",
       "sources": [
         "src_pbs"
-      ]
+      ],
+      "history": "close"
     }
   },
   "reveal": {
@@ -386,6 +399,22 @@
       "date": "1893",
       "type": "secondary",
       "url": "https://www.gutenberg.org/ebooks/42589",
+      "excerpt": ""
+    },
+    "src_carnegie_photo": {
+      "title": "Andrew Carnegie, three-quarter length portrait, seated, facing slightly left",
+      "creator": "Theodore C. Marceau (Library of Congress, cph.3c01767)",
+      "date": "1913",
+      "type": "image",
+      "url": "https://commons.wikimedia.org/wiki/File:Andrew_Carnegie,_three-quarter_length_portrait,_seated,_facing_slightly_left,_1913-crop.jpg",
+      "excerpt": ""
+    },
+    "src_works_photo": {
+      "title": "Homestead Steel Works, Homestead, Pa.",
+      "creator": "Detroit Publishing Co. (Library of Congress, det.4a55014)",
+      "date": "between 1900 and 1910",
+      "type": "image",
+      "url": "https://commons.wikimedia.org/wiki/File:Homestead_Steel_Works,_Homestead,_Pa._(det.4a55014).tif",
       "excerpt": ""
     }
   },
