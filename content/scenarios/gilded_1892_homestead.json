@@ -61,7 +61,11 @@
       "role": "A skilled roller in the plate mill and a union member",
       "isRealPerson": false,
       "startNode": "roller_intro",
-      "place": "mill_gate"
+      "place": "mill_gate",
+      "portrait": {
+        "src": "images/gilded_1892_homestead/portrait-evans.jpg",
+        "alt": "Illustration of Mr. Evans, a made-up character: a steelworker with a dark mustache, soot on his cheeks, a flat cap, suspenders, and a red neckerchief."
+      }
     },
     {
       "id": "boarder",
@@ -69,7 +73,11 @@
       "role": "A Slovak immigrant who keeps boarders; her husband is a laborer outside the union",
       "isRealPerson": false,
       "startNode": "boarder_intro",
-      "place": "boardinghouse"
+      "place": "boardinghouse",
+      "portrait": {
+        "src": "images/gilded_1892_homestead/portrait-novak.jpg",
+        "alt": "Illustration of Mrs. Novak, a made-up character: a worried woman with light brown hair under a patterned headscarf, wearing a green high-collared blouse and a flowered apron."
+      }
     },
     {
       "id": "manager",
@@ -77,7 +85,11 @@
       "role": "An assistant superintendent loyal to Mr. Frick, and your boss",
       "isRealPerson": false,
       "startNode": "manager_intro",
-      "place": "office"
+      "place": "office",
+      "portrait": {
+        "src": "images/gilded_1892_homestead/portrait-whitcomb.jpg",
+        "alt": "Illustration of Mr. Whitcomb, a made-up character: a stern manager with gray hair, a trimmed gray beard, and round spectacles, wearing a dark suit, a high white collar, and a dark tie."
+      }
     }
   ],
   "dialogue": {
