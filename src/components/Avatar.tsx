@@ -225,7 +225,7 @@ export function Avatar({ prefs, title, pose = 'stand', expression, crop = 'full'
             {hair === 'rolled' && <path d="M10.8 9.4 L12 10 L13.2 9.4 L13.2 10.6 L12 10 L10.8 10.6 Z" fill={INK} />}
           </g>
         )}
-        {hair === 'bun' && <circle cx="12" cy="2.3" r="1.9" fill={hairColor} stroke={INK} strokeWidth="0.3" />}
+        {hair === 'bun' && <circle cx="12" cy="1.9" r="1.9" fill={hairColor} stroke={INK} strokeWidth="0.3" />}
 
         {/* head */}
         <circle cx="12" cy="6.4" r="4.3" fill={skin} stroke={INK} strokeWidth="0.5" />
@@ -244,10 +244,22 @@ export function Avatar({ prefs, title, pose = 'stand', expression, crop = 'full'
           </g>
         )}
 
-        {/* hair on top */}
-        {hair === 'short' && <path d="M7.7 6.2 C7.7 2.4, 16.3 2.4, 16.3 6.2 C15 4.6, 9 4.6, 7.7 6.2 Z" fill={hairColor} />}
-        {(hair === 'long' || hair === 'braid') && <path d="M7.7 6.4 C7.7 2.4, 16.3 2.4, 16.3 6.4 C15.2 4.4, 8.8 4.4, 7.7 6.4 Z" fill={hairColor} />}
-        {(hair === 'tied' || hair === 'bun') && <path d="M7.7 6.4 C7.7 2.2, 16.3 2.2, 16.3 6.4 C15.4 4.2, 8.6 4.2, 7.7 6.4 Z" fill={hairColor} />}
+        {/* hair on top: a cap that covers the crown and reaches the ears, so no scalp shows */}
+        {hair !== 'curly' && (
+          <path
+            d={
+              hair === 'tied' || hair === 'bun' || hair === 'rolled'
+                ? // combed straight back, smooth hairline
+                  'M7.55 6.6 A4.45 4.45 0 0 1 16.45 6.6 L15.9 6.6 C15.7 4.6, 13.6 4, 12 4 C10.4 4, 8.3 4.6, 8.1 6.6 Z'
+                : // side part with a swept fringe
+                  'M7.55 6.6 A4.45 4.45 0 0 1 16.45 6.6 L15.9 6.6 C15.9 4.9, 14.6 4.2, 13.2 4.4 C11.4 3.9, 9 4.4, 8.1 6.6 Z'
+            }
+            fill={hairColor}
+            stroke={INK}
+            strokeWidth="0.4"
+            strokeLinejoin="round"
+          />
+        )}
         {hair === 'curly' && (
           <g fill={hairColor}>
             <circle cx="8.6" cy="4.6" r="1.6" />
@@ -259,7 +271,6 @@ export function Avatar({ prefs, title, pose = 'stand', expression, crop = 'full'
         )}
         {hair === 'rolled' && (
           <g fill={hairColor} stroke={INK} strokeWidth="0.25">
-            <path d="M7.9 5.8 C7.9 2.2, 16.1 2.2, 16.1 5.8 C15 4.3, 9 4.3, 7.9 5.8 Z" strokeWidth="0" />
             <ellipse cx="7.7" cy="5.9" rx="1.15" ry="0.65" />
             <ellipse cx="7.7" cy="7.2" rx="1.15" ry="0.65" />
             <ellipse cx="16.3" cy="5.9" rx="1.15" ry="0.65" />
