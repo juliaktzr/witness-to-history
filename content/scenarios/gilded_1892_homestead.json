@@ -194,7 +194,7 @@
     },
     "manager_24": {
       "figure": "manager",
-      "text": "It is not only the dollar. Under the union contract, a committee of workers has a say in how the mill runs. Mr. Frick wants that say back. He would rather deal with each man alone than with the Amalgamated Association as a body.",
+      "text": "It is not only the dollar. The union contract is full of rules about who does which job and how fast. Mr. Frick says the real question is whether the company or the Amalgamated Association will control this plant. He also wants the next contract to end in December instead of June, when a strike would be hardest on the men.",
       "sources": [
         "src_frick_interview"
       ],
@@ -210,7 +210,7 @@
     },
     "manager_carnegie": {
       "figure": "manager",
-      "text": "Mr. Carnegie has written fine things about the working man. But he chose Mr. Frick, and he left him in charge for the summer. Whatever happens here, Mr. Carnegie will be far away when it does.",
+      "text": "Mr. Carnegie once wrote that working men have as much right to form a union as owners have to form a company. But he chose Mr. Frick, and he left him in charge for the summer. Whatever happens here, Mr. Carnegie will be far away when it does.",
       "sources": [
         "src_pbs"
       ],
@@ -288,7 +288,7 @@
     }
   },
   "reveal": {
-    "text": "Frick refused to bargain further. On June 25 he announced he would deal only with workers one at a time, and on June 29 he locked out 3,800 men. About 3,000 of them, union members or not, voted to strike. On July 6, about 300 Pinkerton agents came up the Monongahela River on barges. Workers and townspeople fought them from the shore for hours until the agents surrendered. Nearly a dozen people were killed.\n\nThe governor sent 8,500 state troops, and the company reopened the works with new workers under their protection. On July 23, an anarchist named Alexander Berkman, who had no connection to the union, shot and stabbed Frick. Frick survived, and much of the public's sympathy turned away from the strikers. In November the union gave up. Its leaders were blacklisted, and unions were swept out of Homestead.\n\nNo one deciding in June 1892 knew a battle was coming, or that a stranger's attack would change how the country saw the strike. Each side was betting on what the other would do.",
+    "text": "Frick refused to bargain further. On June 25 he announced he would deal only with workers one at a time, and on June 29 he locked out 3,800 men. About 3,000 of them, union members or not, voted to strike. On July 6, about 300 Pinkerton agents came up the Monongahela River on barges. Workers and townspeople fought them from the shore for hours until the agents surrendered. By most counts, seven workers and three Pinkerton agents were killed.\n\nThe governor sent 8,500 state troops, and the company reopened the works with new workers under their protection. On July 23, an anarchist named Alexander Berkman, who had no connection to the union, shot and stabbed Frick. Frick survived, and much of the public's sympathy turned away from the strikers. In November the union gave up. Its leaders were blacklisted, and unions were swept out of Homestead.\n\nNo one deciding in June 1892 knew a battle was coming, or that a stranger's attack would change how the country saw the strike. Each side was betting on what the other would do.",
     "sources": [
       "src_pbs",
       "src_britannica",
