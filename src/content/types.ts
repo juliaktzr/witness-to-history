@@ -55,10 +55,15 @@ export interface Decision {
   options: DecisionOption[]
 }
 
+/** How an outcome compares with what really happened. */
+export type OutcomeHistory = 'close' | 'different'
+
 export interface Outcome {
   title: string
   text: string
   sources: string[]
+  /** Optional. Shows a small tag: "close" to history, or a "different" path. */
+  history?: OutcomeHistory
 }
 
 export interface Reveal {

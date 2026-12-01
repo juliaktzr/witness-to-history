@@ -373,7 +373,12 @@ function build(t: Record<TabKey, Tab>): Scenario {
   // Outcomes
   const outcomes: Record<string, Outcome> = {}
   for (const r of t.outcomes.rows) {
-    if (r.cells.id) outcomes[r.cells.id] = { title: r.cells.title ?? '', text: r.cells.text ?? '', sources: splitIds(r.cells.sources) }
+    if (!r.cells.id) continue
+    const outcome: Outcome = { title: r.cells.title ?? '', text: r.cells.text ?? '', sources: splitIds(r.cells.sources) }
+    // Optional: "close" or "different". Anything else is kept so the validator can name the bad cell.
+    const history = r.cells.history?.trim().toLowerCase()
+    if (history) outcome.history = history as Outcome['history']
+    outcomes[r.cells.id] = outcome
   }
 
   // Reveal and Reflection

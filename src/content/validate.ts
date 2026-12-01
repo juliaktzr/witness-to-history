@@ -203,6 +203,9 @@ export function validateScenario(raw: unknown): ValidationResult {
     checkText(`outcomes.${id}.title`, o.title)
     checkText(`outcomes.${id}.text`, o.text)
     checkSources(`outcomes.${id}.sources`, o.sources)
+    if (o.history !== undefined && o.history !== 'close' && o.history !== 'different') {
+      err(`outcomes.${id}.history`, 'History must be "close", "different", or left blank.')
+    }
   }
 
   // --- Reveal and reflection

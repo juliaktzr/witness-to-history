@@ -5432,3 +5432,76 @@ button.journey-inner:focus-visible {
   font-size: 0.65rem;
   border-style: dashed;
 }
+
+/* ---------- Outcome tag: how this outcome compares with history ---------- */
+
+.outcome-tag {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--chrome-font, system-ui, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transform: rotate(-1.5deg);
+}
+
+.outcome-tag.is-close {
+  color: #2f5d34;
+  background: #e4efdc;
+}
+
+.outcome-tag.is-different {
+  color: #6b3a0e;
+  background: #f6e6cf;
+}
+
+/* ---------- Outcome: the choice the student made, linked to what follows ---------- */
+
+.outcome-choice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem 0.6rem;
+  border-left: 4px solid var(--brass, #a8843a);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--brass, #a8843a) 12%, transparent);
+}
+
+.outcome-choice-label {
+  margin: 0;
+  font-family: var(--chrome-font, system-ui, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.outcome-choice-text {
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.outcome-choice-text::before {
+  content: '“';
+}
+
+.outcome-choice-text::after {
+  content: '”';
+}
+
+.outcome-choice-arrow {
+  margin: 0.6rem 0 0;
+  font-family: var(--chrome-font, system-ui, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.outcome-choice-arrow span {
+  display: inline-block;
+  margin-right: 0.25rem;
+  font-size: 1.1rem;
+}

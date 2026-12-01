@@ -82,6 +82,7 @@ A row with no choices ends the conversation and returns the student to the figur
 | title | Short title |
 | text | What happens because of the student's choice (plausible, grounded in history) |
 | sources | Source IDs |
+| history | (optional) `close` if this is close to what really happened, `different` if it is a made-up "what if" path. The game shows a small tag; do not write "Imagined" in the text. Leave blank for no tag. |
 
 ### 7. Reveal and Reflection
 | Column | What to write |
@@ -163,7 +164,7 @@ The converter (`npm run convert -- <folder-of-csvs>`, see `content/templates/REA
     "options": [ { "text": "string", "outcome": "outcomeId" } ]
   },
   "outcomes": {
-    "outcomeId": { "title": "string", "text": "string", "sources": ["srcId"] }
+    "outcomeId": { "title": "string", "text": "string", "sources": ["srcId"], "history": "close | different (optional)" }
   },
   "reveal": { "text": "string", "sources": ["srcId"] },
   "reflection": [ { "id": "string", "prompt": "string" } ],
