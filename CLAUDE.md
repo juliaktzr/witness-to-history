@@ -7,7 +7,7 @@ Team: 2 CS students (Julia, Naya) build the tool. 4 Peabody Education students o
 Students travel back to a moment in American history, talk with the people who lived it, and face the same hard decisions those people faced, with the same limited information.
 
 ## Learner
-Middle and high school students studying American history. Design for the youngest end: assume a 12 year old reading level, short attention span, and a school Chromebook.
+High-achieving 8th graders and high school students studying American history. Write at a high school reading level, keep screens short, and design for a school Chromebook.
 
 ## Learning goal
 Students understand that historical figures made decisions under real constraints and incomplete information, and that different choices could have led to different outcomes.
@@ -41,12 +41,11 @@ Students understand that historical figures made decisions under real constraint
 **Out of scope for now**
 - Character customization
 - Accounts, logins, saving progress to a server
-- AI-generated dialogue at runtime
 
 ## Hard constraints
 - **Zero cost.** Every tool, library, host, asset, and data source must be free.
 - **Browser only.** No install, no login. Must work on a school Chromebook and on a phone.
-- **Content is pre-written by the Education students** and loaded from data files. The code must never invent historical content. If content is missing, show an obvious placeholder, do not make something up.
+- **Core content is written by the Education students** and loaded from data files. AI-generated responses at runtime are allowed (for example, figures reacting to a student's own ideas), as long as they are clearly labeled as imagined. If authored content is missing, show an obvious placeholder.
 - **Accessible and readable:** large text, high contrast, keyboard navigable, every image has alt text.
 - **Small and working beats large and broken.** Keep a deployable version working at all times.
 

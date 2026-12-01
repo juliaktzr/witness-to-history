@@ -1,0 +1,493 @@
+{
+  "id": "gilded_1892_homestead",
+  "title": "Wealth at What Cost?",
+  "era": "Gilded Age",
+  "year": 1892,
+  "location": "Homestead, Pennsylvania",
+  "summary": "Carnegie Steel and its skilled workers are a dollar a ton apart, and the union contract runs out June 30. Should the company compromise, or break the union?",
+  "coverImage": {
+    "src": "images/gilded_1892_homestead/burning-barges-1892.jpg",
+    "alt": "An 1892 engraving of a barge burning on the Monongahela River at Homestead. A huge cloud of black smoke rises over the water, with the steel mill's smokestacks on the shore behind it."
+  },
+  "briefing": [
+    {
+      "id": "gilded-age-1",
+      "heading": "An Age of Unprecedented Wealth",
+      "text": "Between the 1870s and 1900, the United States experienced rapid industrial growth and economic expansion. Railroads, steel, oil, and other industries transformed the American economy, allowing business leaders like Andrew Carnegie and John D. Rockefeller to accumulate enormous fortunes. However, this prosperity was not shared equally. While wealthy industrialists enjoyed growing power and influence, many working-class Americans struggled with low wages, long hours, and difficult working conditions.",
+      "sources": [
+        "src_pbs"
+      ]
+    },
+    {
+      "id": "gilded-age-2",
+      "heading": "The Cost of Industrial Progress",
+      "text": "As factories and corporations expanded, American workers increasingly faced dangerous workplaces, exhausting schedules, and limited opportunities to improve their conditions. Many workers began organizing labor unions and participating in strikes to demand better wages, shorter working hours, and greater control over their working conditions. These demands often brought workers into direct conflict with powerful business owners who wanted to maintain control over their industries.",
+      "sources": [
+        "src_pbs"
+      ],
+      "image": {
+        "src": "images/gilded_1892_homestead/homestead-works-1891.jpg",
+        "alt": "An 1891 engraving of the Homestead Steel Works seen from above: long mill sheds with rows of smokestacks, railroad tracks curving through the yards, and a bridge over the Monongahela River behind them."
+      }
+    },
+    {
+      "id": "brief_homestead",
+      "heading": "Homestead, 1892",
+      "text": "Homestead is a mill town on the Monongahela River, a few miles from Pittsburgh. Its steel works belong to Carnegie Steel and employ about 3,800 men. Only about 750 of them, mostly the skilled workers, belong to the union: the Amalgamated Association of Iron and Steel Workers.",
+      "sources": [
+        "src_pbs",
+        "src_kings"
+      ]
+    },
+    {
+      "id": "brief_deadline",
+      "heading": "A dollar a ton",
+      "text": "The union's contract ends June 30. Skilled workers are paid on a sliding scale that rises and falls with the price of steel, with a $25 minimum. Henry Clay Frick, who runs the company while Andrew Carnegie is away in Scotland, wants the minimum cut to $23. The union will not go below $24. You are a young clerk in the company's Homestead office, and your boss wants your advice.",
+      "sources": [
+        "src_frick_interview",
+        "src_pbs",
+        "src_burgoyne"
+      ],
+      "image": {
+        "src": "images/gilded_1892_homestead/frick-1893.jpg",
+        "alt": "A photograph of Henry Clay Frick around 1893: a serious man with a thick, neatly trimmed beard, wearing a suit, vest, and tie."
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "roller",
+      "name": "Mr. Evans",
+      "role": "A skilled roller in the plate mill and a union member",
+      "isRealPerson": false,
+      "startNode": "roller_intro",
+      "place": "mill_gate"
+    },
+    {
+      "id": "boarder",
+      "name": "Mrs. Novak",
+      "role": "A Slovak immigrant who keeps boarders; her husband is a laborer outside the union",
+      "isRealPerson": false,
+      "startNode": "boarder_intro",
+      "place": "boardinghouse"
+    },
+    {
+      "id": "manager",
+      "name": "Mr. Whitcomb",
+      "role": "An assistant superintendent loyal to Mr. Frick, and your boss",
+      "isRealPerson": false,
+      "startNode": "manager_intro",
+      "place": "office"
+    }
+  ],
+  "dialogue": {
+    "roller_intro": {
+      "figure": "roller",
+      "text": "My father rolled iron in Wales, and I roll steel plate here. The new machines turn out more steel than ever, so the company says our rates per ton are too high. They want the minimum cut from $25 to $23. We offered $24. One dollar a ton, and they would rather fight than meet us.",
+      "sources": [
+        "src_frick_interview"
+      ],
+      "choices": [
+        {
+          "text": "Why does the minimum matter so much?",
+          "next": "roller_scale"
+        },
+        {
+          "text": "What happens if the contract runs out?",
+          "next": "roller_deadline"
+        },
+        {
+          "text": "Most men here aren't in the union. Will they follow you?",
+          "next": "roller_others"
+        }
+      ]
+    },
+    "roller_scale": {
+      "figure": "roller",
+      "text": "Our pay rises and falls with the price of steel. The minimum is the floor. When prices drop, it is all that stands between my family and a hard winter. Lower the floor, and every bad year cuts deeper.",
+      "sources": [
+        "src_frick_interview"
+      ],
+      "choices": []
+    },
+    "roller_deadline": {
+      "figure": "roller",
+      "text": "Have you seen the new fence around the works? Three miles of it, twelve feet high, with barbed wire on top and holes cut at the height of a rifle. The men call it Fort Frick. You don't build a fence like that to negotiate.",
+      "sources": [
+        "src_pbs"
+      ],
+      "choices": [
+        {
+          "text": "So what will the union do?",
+          "next": "roller_plan"
+        },
+        {
+          "text": "Thank you, Mr. Evans.",
+          "next": "END"
+        }
+      ]
+    },
+    "roller_plan": {
+      "figure": "roller",
+      "text": "Hold together and hold the town. If the works close, nobody new comes in to take our places. That is the plan. Whether it holds when families start going hungry, I can't promise you.",
+      "sources": [],
+      "choices": []
+    },
+    "roller_others": {
+      "figure": "roller",
+      "text": "The laborers never had a seat in our lodge, and some have reason to resent us. But a cut to us today is a cut to them tomorrow. Ask Mrs. Novak down by the river. Her people will decide this as much as we do.",
+      "sources": [
+        "src_pbs"
+      ],
+      "choices": []
+    },
+    "boarder_intro": {
+      "figure": "boarder",
+      "text": "My husband shovels in the open-hearth department, twelve hours a day. He is not in the union. The union men are skilled and mostly speak English. Still, when they vote, the whole town listens. I keep two boarders so we can pay our bills.",
+      "sources": [],
+      "choices": [
+        {
+          "text": "Will your husband strike if the union does?",
+          "next": "boarder_strike"
+        },
+        {
+          "text": "What worries you most?",
+          "next": "boarder_fear"
+        }
+      ]
+    },
+    "boarder_strike": {
+      "figure": "boarder",
+      "text": "He says if the mill stops, it stops for everyone. Many Slovak and Hungarian men say they will stand with the union, though it never asked them in. They hope that standing together now means a seat at the table later.",
+      "sources": [
+        "src_pbs"
+      ],
+      "choices": []
+    },
+    "boarder_fear": {
+      "figure": "boarder",
+      "text": "Strangers. If the company brings in new men to take the jobs, there will be trouble in these streets. And if the mill stays closed, my boarders cannot pay me. Every way I look, the winter is the same.",
+      "sources": [],
+      "choices": []
+    },
+    "manager_intro": {
+      "figure": "manager",
+      "text": "Mr. Carnegie is in Scotland, and Mr. Frick runs the company now. He believes the new machines did the extra work, not the men, so the company should not pay more for it. I have to send him my recommendation, and I want your help writing it.",
+      "sources": [
+        "src_pbs",
+        "src_frick_interview"
+      ],
+      "choices": [
+        {
+          "text": "Why not just accept $24?",
+          "next": "manager_24"
+        },
+        {
+          "text": "What if the men won't work without a contract?",
+          "next": "manager_guards"
+        },
+        {
+          "text": "What does Mr. Carnegie want?",
+          "next": "manager_carnegie"
+        }
+      ]
+    },
+    "manager_24": {
+      "figure": "manager",
+      "text": "It is not only the dollar. Under the union contract, a committee of workers has a say in how the mill runs. Mr. Frick wants that say back. He would rather deal with each man alone than with the Amalgamated Association as a body.",
+      "sources": [
+        "src_frick_interview"
+      ],
+      "choices": []
+    },
+    "manager_guards": {
+      "figure": "manager",
+      "text": "Then the works close until they will work, or until we find men who will. There is talk of hiring guards from the Pinkerton agency to protect the property. Between us, I am not sure the town will let them in quietly.",
+      "sources": [
+        "src_pbs"
+      ],
+      "choices": []
+    },
+    "manager_carnegie": {
+      "figure": "manager",
+      "text": "Mr. Carnegie has written fine things about the working man. But he chose Mr. Frick, and he left him in charge for the summer. Whatever happens here, Mr. Carnegie will be far away when it does.",
+      "sources": [
+        "src_pbs"
+      ],
+      "choices": []
+    }
+  },
+  "map": {
+    "places": [
+      {
+        "id": "office",
+        "label": "Company office",
+        "kind": "shop",
+        "x": 50,
+        "y": 44
+      },
+      {
+        "id": "mill_gate",
+        "label": "Mill gate",
+        "kind": "other",
+        "x": 24,
+        "y": 60
+      },
+      {
+        "id": "boardinghouse",
+        "label": "Mrs. Novak's boardinghouse",
+        "kind": "house",
+        "x": 78,
+        "y": 32
+      },
+      {
+        "id": "river_landing",
+        "label": "River landing",
+        "kind": "dock",
+        "x": 10,
+        "y": 80
+      }
+    ],
+    "here": "river_landing"
+  },
+  "decision": {
+    "prompt": "Mr. Whitcomb's letter goes to Mr. Frick tomorrow. What do you recommend?",
+    "context": "The contract ends June 30. You don't know whether the men will hold together, whether the public will take their side, or whether Mr. Frick will even listen. You do know that about 3,800 families depend on these works.",
+    "options": [
+      {
+        "text": "Meet the union in the middle on the minimum, and keep talking past June 30",
+        "outcome": "outcome_compromise"
+      },
+      {
+        "text": "Hold firm at $23, but keep the mill open and keep negotiating",
+        "outcome": "outcome_hold"
+      },
+      {
+        "text": "Stop dealing with the union, close the works, and bring in guards to reopen with new workers",
+        "outcome": "outcome_lockout"
+      }
+    ]
+  },
+  "outcomes": {
+    "outcome_compromise": {
+      "title": "A deal, for now",
+      "text": "Imagined: this is not what happened. Mr. Frick is not pleased, but a short contract is signed and the furnaces stay lit. Pay holds steady. Mr. Whitcomb warns you that the real question, who controls the works, has only been put off, and the machines keep getting faster.",
+      "sources": []
+    },
+    "outcome_hold": {
+      "title": "Talks without end",
+      "text": "Imagined: this is not what happened. The works stay open while talks drag on into July. The men say the company is stalling; the company says the union is. Nobody is hurt, nobody is satisfied, and both sides start preparing for the next fight.",
+      "sources": []
+    },
+    "outcome_lockout": {
+      "title": "The gates close",
+      "text": "This is close to what really happened. The works are shut and the men are locked out. The town organizes to keep anyone new from getting in, and strikers watch the river day and night. On July 6, the company's hired guards arrive by barge, and the town meets them at the riverbank.",
+      "sources": [
+        "src_pbs"
+      ]
+    }
+  },
+  "reveal": {
+    "text": "Frick refused to bargain further. On June 25 he announced he would deal only with workers one at a time, and on June 29 he locked out 3,800 men. About 3,000 of them, union members or not, voted to strike. On July 6, about 300 Pinkerton agents came up the Monongahela River on barges. Workers and townspeople fought them from the shore for hours until the agents surrendered. Nearly a dozen people were killed.\n\nThe governor sent 8,500 state troops, and the company reopened the works with new workers under their protection. On July 23, an anarchist named Alexander Berkman, who had no connection to the union, shot and stabbed Frick. Frick survived, and much of the public's sympathy turned away from the strikers. In November the union gave up. Its leaders were blacklisted, and unions were swept out of Homestead.\n\nNo one deciding in June 1892 knew a battle was coming, or that a stranger's attack would change how the country saw the strike. Each side was betting on what the other would do.",
+    "sources": [
+      "src_pbs",
+      "src_britannica",
+      "src_harpers_surrender",
+      "src_harpers_militia",
+      "src_harpers_barges"
+    ]
+  },
+  "reflection": [
+    {
+      "id": "reflect_1",
+      "prompt": "Mr. Frick believed the company had the right to run its own works. The workers believed they had earned a say in how it ran. Which argument do you find stronger, and why?"
+    },
+    {
+      "id": "reflect_2",
+      "prompt": "Mrs. Novak's husband was not in the union, but men like him joined the strike anyway. Why might workers left out of a union still stand with it?"
+    },
+    {
+      "id": "reflect_3",
+      "prompt": "What did nobody know in June 1892 that ended up changing how the strike turned out?"
+    }
+  ],
+  "sources": {
+    "src_frick_interview": {
+      "title": "Interview with Henry Clay Frick on the Homestead strike",
+      "creator": "Henry Clay Frick, interviewed by George N. McCain; printed in the Pittsburg Post",
+      "date": "July 8, 1892",
+      "type": "newspaper",
+      "url": "https://ushistory.education/historical-documents/frick-interview-homestead-1892/",
+      "excerpt": "Under no circumstances will we have any further dealings with the Amalgamated Association as an organization. This is final."
+    },
+    "src_pbs": {
+      "title": "The Homestead Strike (American Experience: The Richest Man in the World, Andrew Carnegie)",
+      "creator": "PBS American Experience",
+      "date": "No date given",
+      "type": "secondary",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/carnegie-strike-homestead-mill",
+      "excerpt": ""
+    },
+    "src_britannica": {
+      "title": "Homestead Strike",
+      "creator": "Encyclopaedia Britannica",
+      "date": "No date given",
+      "type": "secondary",
+      "url": "https://www.britannica.com/event/Homestead-Strike",
+      "excerpt": ""
+    },
+    "src_kings": {
+      "title": "Munhall Station: The Homestead Steel Works",
+      "creator": "King's Hand-book of the United States, edited by M. F. Sweetser",
+      "date": "1891",
+      "type": "image",
+      "url": "https://commons.wikimedia.org/wiki/File:US-PA(1891)_p751_MUNHALL_STATION,_THE_HOMESTEAD_STEEL_WORKS.jpg",
+      "excerpt": ""
+    },
+    "src_harpers_surrender": {
+      "title": "The Homestead riot: the Pinkerton men leaving the barges after the surrender",
+      "creator": "W. P. Snyder, after a photograph by Dabbs; Harper's Weekly",
+      "date": "July 16, 1892",
+      "type": "image",
+      "url": "https://hdl.loc.gov/loc.pnp/cph.3c26046",
+      "excerpt": ""
+    },
+    "src_harpers_barges": {
+      "title": "The burning barges",
+      "creator": "Charles Mentes, after a photograph by Dabbs; Harper's Weekly",
+      "date": "July 16, 1892",
+      "type": "image",
+      "url": "https://hdl.loc.gov/loc.pnp/cph.3b03431",
+      "excerpt": ""
+    },
+    "src_harpers_militia": {
+      "title": "The first troops in Homestead: the Eighteenth Regiment passing the office and works of the Carnegie Company",
+      "creator": "Thure de Thulstrup; Harper's Weekly",
+      "date": "July 23, 1892",
+      "type": "image",
+      "url": "https://hdl.loc.gov/loc.pnp/cph.3b03430",
+      "excerpt": ""
+    },
+    "src_burgoyne": {
+      "title": "Homestead: A Complete History of the Struggle of July, 1892",
+      "creator": "Arthur G. Burgoyne",
+      "date": "1893",
+      "type": "secondary",
+      "url": "https://www.gutenberg.org/ebooks/42589",
+      "excerpt": ""
+    }
+  },
+  "glossary": [
+    {
+      "id": "union",
+      "term": "union",
+      "aliases": [
+        "unions"
+      ],
+      "definition": "A group of workers who join together to bargain with their employer over pay, hours, and working conditions.",
+      "sources": []
+    },
+    {
+      "id": "amalgamated",
+      "term": "Amalgamated Association of Iron and Steel Workers",
+      "aliases": [
+        "Amalgamated Association",
+        "the Amalgamated",
+        "Amalgamated"
+      ],
+      "definition": "The union of skilled iron and steel workers. In 1892 it was one of the strongest unions in the country, but it did not include most unskilled laborers.",
+      "sources": [
+        "src_pbs"
+      ]
+    },
+    {
+      "id": "sliding_scale",
+      "term": "sliding scale",
+      "aliases": [],
+      "definition": "A pay system in which wages rise when the price of steel goes up and fall when it goes down. The minimum sets how low wages can fall.",
+      "sources": [
+        "src_frick_interview"
+      ]
+    },
+    {
+      "id": "lockout",
+      "term": "locked out",
+      "aliases": [
+        "lockout",
+        "locks out",
+        "locking out"
+      ],
+      "definition": "When an employer shuts workers out of their jobs to pressure them into accepting its terms. It is the employer's version of a strike.",
+      "sources": []
+    },
+    {
+      "id": "strike",
+      "term": "strike",
+      "aliases": [
+        "strikes",
+        "strikers",
+        "striking"
+      ],
+      "definition": "When workers refuse to work until their employer meets their demands.",
+      "sources": []
+    },
+    {
+      "id": "pinkerton",
+      "term": "Pinkerton",
+      "aliases": [
+        "Pinkertons",
+        "Pinkerton agents"
+      ],
+      "definition": "The Pinkerton National Detective Agency, a private company that companies hired as armed guards, often during strikes.",
+      "sources": [
+        "src_pbs"
+      ]
+    },
+    {
+      "id": "militia",
+      "term": "state troops",
+      "aliases": [
+        "militia",
+        "troops"
+      ],
+      "definition": "Pennsylvania's National Guard: part-time soldiers the governor can call up to keep order inside the state.",
+      "sources": [
+        "src_britannica"
+      ]
+    },
+    {
+      "id": "blacklist",
+      "term": "blacklisted",
+      "aliases": [
+        "blacklist"
+      ],
+      "definition": "Put on a list shared among employers of people who should not be hired, often as punishment for union activity.",
+      "sources": []
+    },
+    {
+      "id": "anarchist",
+      "term": "anarchist",
+      "aliases": [
+        "anarchists"
+      ],
+      "definition": "Someone who believes all government should be abolished. A few anarchists in this era used violence to try to bring that about.",
+      "sources": []
+    },
+    {
+      "id": "open_hearth",
+      "term": "open-hearth",
+      "aliases": [],
+      "definition": "A type of large furnace used to make steel.",
+      "sources": []
+    },
+    {
+      "id": "superintendent",
+      "term": "superintendent",
+      "aliases": [
+        "superintendents"
+      ],
+      "definition": "A manager in charge of running a mill or part of one.",
+      "sources": []
+    }
+  ]
+}
