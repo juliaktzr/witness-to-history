@@ -150,6 +150,47 @@ export interface Scenario {
   sources: Record<string, Source>
   /** Optional. Terms underlined in story text; tapping one shows its definition. */
   glossary?: GlossaryEntry[]
+  /**
+   * Optional. Town Meeting Letters content. Not part of the scenario JSON:
+   * loadScenarios attaches it from content/letters/<scenario-id>.json. When
+   * missing, the game skips the Write step.
+   */
+  letters?: LettersContent
+}
+
+/** One town assignment a student can be given before the vote. */
+export interface LetterAssignment {
+  /** "a1", "a2", ... Assignment numbers are list positions (1-based), so order matters. */
+  id: string
+  to: string
+  task: string
+  /** Who writes back: a figure ID (e.g. "merchant"), or a display name for someone who is not a figure. */
+  replyFrom: string
+  /** Only when replyFrom is not a figure: who they are, for the AI prompt. */
+  replyRole?: string
+  /** How the reply comes about when it is not a direct answer, e.g. "reads it posted in town". For the AI prompt. */
+  postedNote?: string
+  /** Fixed opening for the stage direction (the cousin in London). */
+  stageStart?: string
+  /** True when the piece goes straight to the person who replies ("Send it to Mr. Hale"); false shows just "Send it". */
+  direct: boolean
+  /** For teachers only. Never shown to students. */
+  side: string
+  /** Pre-written reply, used whenever the AI is unavailable. */
+  fallback: string
+  /** False means never call the AI (Mr. Carnegie): the fallback is always used. */
+  aiReply: boolean
+}
+
+export interface LettersContent {
+  /** Where a public notice is posted: "on the meeting house door" (default) or "around town". */
+  noticePlace?: string
+  /** One line for the AI prompt, e.g. "a townsperson before the town meeting". */
+  studentRole: string
+  assignments: LetterAssignment[]
+  challengeCards: string[]
+  /** The required look-back question on the History screen. */
+  reflectionQuestion: string
 }
 
 export const END = 'END'

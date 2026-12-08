@@ -5,14 +5,22 @@ export type Screen =
   | { kind: 'briefing'; index: number }
   | { kind: 'hub' }
   | { kind: 'dialogue'; figureId: string; nodeId: string }
+  | { kind: 'write' }
   | { kind: 'decision' }
   | { kind: 'outcome'; outcomeId: string }
   | { kind: 'reveal'; outcomeId: string }
-  | { kind: 'reflection'; outcomeId: string }
 
-/** The chapters of one play session, in order. Shown as the tracker above each scenario screen. */
-export const JOURNEY = ['briefing', 'people', 'decision', 'outcome', 'history', 'reflect'] as const
+/**
+ * The chapters of one play session, in order. Shown as the tracker above each
+ * scenario screen. History is the last screen of the game.
+ */
+export const JOURNEY = ['briefing', 'people', 'write', 'decision', 'outcome', 'history'] as const
 export type JourneyStep = (typeof JOURNEY)[number]
+
+/** The chapters this scenario actually has: Write only appears when it has letters content. */
+export function journeyFor(scenario: Scenario | null): JourneyStep[] {
+  return scenario?.letters ? [...JOURNEY] : JOURNEY.filter((s) => s !== 'write')
+}
 
 /** Which chapter a screen belongs to, as an index into JOURNEY (-1 for era select). */
 export function stepIndex(screen: Screen): number {
@@ -24,13 +32,13 @@ export function stepIndex(screen: Screen): number {
     case 'hub':
     case 'dialogue':
       return 1
-    case 'decision':
+    case 'write':
       return 2
-    case 'outcome':
+    case 'decision':
       return 3
-    case 'reveal':
+    case 'outcome':
       return 4
-    case 'reflection':
+    case 'reveal':
       return 5
   }
 }
@@ -58,7 +66,7 @@ export interface GameState {
   talkLog: TalkEntry[]
   /** Furthest chapter reached (index into JOURNEY). Chapters up to here can be revisited from the tracker; later ones are locked. */
   furthest: number
-  /** The student's most recent decision, so the tracker can go back to its outcome, history, and reflection. */
+  /** The student's most recent decision, so the tracker can go back to its outcome and history. */
   outcomeId: string | null
 }
 
@@ -71,10 +79,10 @@ export type Action =
   | { type: 'dialogue-choice'; next: string; text: string }
   | { type: 'leave-dialogue' }
   | { type: 'go-to-decision' }
+  | { type: 'sealed' }
   | { type: 'back-to-hub' }
   | { type: 'decide'; outcomeId: string }
   | { type: 'outcome-next' }
-  | { type: 'reveal-next' }
   | { type: 'restart' }
   | { type: 'quit' }
   | { type: 'clear-celebration' }
@@ -117,14 +125,14 @@ function screenForStep(state: GameState, target: JourneyStep): Screen | null {
       return { kind: 'briefing', index: 0 }
     case 'people':
       return { kind: 'hub' }
+    case 'write':
+      return state.scenario?.letters ? { kind: 'write' } : null
     case 'decision':
       return { kind: 'decision' }
     case 'outcome':
       return state.outcomeId ? { kind: 'outcome', outcomeId: state.outcomeId } : null
     case 'history':
       return state.outcomeId ? { kind: 'reveal', outcomeId: state.outcomeId } : null
-    case 'reflect':
-      return state.outcomeId ? { kind: 'reflection', outcomeId: state.outcomeId } : null
   }
 }
 
@@ -191,7 +199,13 @@ function step(state: GameState, action: Action): GameState {
       return { ...state, ...visitFigure(state, screen.figureId), screen: { kind: 'hub' } }
     }
 
+    // Leaving the People hub: scenarios with letters content stop at Write first.
     case 'go-to-decision':
+      return { ...state, screen: scenario?.letters ? { kind: 'write' } : { kind: 'decision' } }
+
+    // The piece is sealed: on to the vote.
+    case 'sealed':
+      if (screen.kind !== 'write') return state
       return { ...state, screen: { kind: 'decision' } }
 
     case 'back-to-hub':
@@ -203,10 +217,6 @@ function step(state: GameState, action: Action): GameState {
     case 'outcome-next':
       if (screen.kind !== 'outcome') return state
       return { ...state, screen: { kind: 'reveal', outcomeId: screen.outcomeId } }
-
-    case 'reveal-next':
-      if (screen.kind !== 'reveal') return state
-      return { ...state, screen: { kind: 'reflection', outcomeId: screen.outcomeId } }
 
     case 'restart':
       if (!scenario) return initialState

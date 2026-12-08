@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
 import { AboutDialog } from './components/AboutDialog'
 import { AppHeader, FloatingMenu } from './components/AppHeader'
 import { AvatarPicker } from './components/AvatarPicker'
@@ -10,9 +10,19 @@ import { JournalDialog } from './components/JournalDialog'
 import { JourneyContext } from './components/JourneyContext'
 import { SourcePanel } from './components/SourcePanel'
 import { SourceViewerContext } from './components/SourceViewerContext'
+import { TeacherDialog } from './components/TeacherDialog'
 import { WarningBanner } from './components/WarningBanner'
 import { useTheme } from './engine/theme'
 import { clearAllNotes, loadNotes, saveNotes, type Notes } from './engine/notes'
+import {
+  clearAllLetters,
+  loadAnswers,
+  loadLetter,
+  saveAnswers,
+  saveLetter,
+  type Answers,
+  type LetterDraft,
+} from './engine/letters'
 import { buildMatcher } from './content/glossary'
 import { loadScenarios } from './content/loadScenarios'
 import { DEFAULT_PREFS, clearAvatarPrefs, loadAvatarPrefs, saveAvatarPrefs, type AvatarPrefs } from './engine/avatarPrefs'
@@ -25,7 +35,7 @@ import {
   withFiguresMet,
   type PlayerProfile,
 } from './engine/profile'
-import { initialState, reducer } from './engine/state'
+import { JOURNEY, initialState, journeyFor, reducer } from './engine/state'
 import { collectScreenText } from './speech/collectScreenText'
 import { useReadAloud } from './speech/useReadAloud'
 import { Briefing } from './screens/Briefing'
@@ -35,9 +45,9 @@ import { Dialogue } from './screens/Dialogue'
 import { EraSelect } from './screens/EraSelect'
 import { FigureHub } from './screens/FigureHub'
 import { Outcome } from './screens/Outcome'
-import { Reflection } from './screens/Reflection'
 import { Reveal } from './screens/Reveal'
 import { TitleScreen } from './screens/TitleScreen'
+import { Write } from './screens/Write'
 
 /** Before the eras: the title ("login") screen, then the character dashboard. */
 type Stage = 'title' | 'character' | 'game'
@@ -58,6 +68,10 @@ export default function App() {
   const [journalOpen, setJournalOpen] = useState(false)
   const [journalFigure, setJournalFigure] = useState<string | null>(null)
   const [notes, setNotes] = useState<Notes>({})
+  const [teacherOpen, setTeacherOpen] = useState(false)
+  // The Town Meeting piece and the History look-back answers, saved per scenario like the notes.
+  const [letter, setLetter] = useState<LetterDraft | null>(null)
+  const [answers, setAnswers] = useState<Answers>({})
   // The "keep a journal" tip shows at the start of each era until the student opens the journal or taps Got it.
   const [journalTipDone, setJournalTipDone] = useState(false)
   // The "saving to your journal" pop-out shows during the first conversation of each era until dismissed.
@@ -90,6 +104,10 @@ export default function App() {
     setJournalOpen(false)
     clearAllNotes()
     setNotes({})
+    clearAllLetters()
+    setLetter(null)
+    setAnswers({})
+    setTeacherOpen(false)
     dispatch({ type: 'quit' })
     setStage('title')
   }
@@ -108,20 +126,37 @@ export default function App() {
     saveNotes(scenario.id, next)
   }
 
-  // Record progress on the player card: people talked to, eras finished.
-  // Functional updates so these never overwrite each other.
   const scenarioId = scenario?.id
-  const reachedReflection = screen.kind === 'reflection'
+  const changeLetter = useCallback(
+    (next: LetterDraft) => {
+      if (!scenarioId) return
+      setLetter(next)
+      saveLetter(scenarioId, next)
+    },
+    [scenarioId],
+  )
+
+  function changeAnswer(questionId: string, text: string) {
+    if (!scenario) return
+    const next = { ...answers, [questionId]: text }
+    setAnswers(next)
+    saveAnswers(scenario.id, next)
+  }
+
+  // Record progress on the player card: people talked to, eras finished.
+  // Reaching History (the last screen) finishes the era.
+  // Functional updates so these never overwrite each other.
+  const reachedHistory = screen.kind === 'reveal'
   useEffect(() => {
     if (!scenarioId) return
     setProfile((p) => {
       if (!p) return p
       let next = withFiguresMet(p, scenarioId, state.visited)
-      if (reachedReflection) next = withEraCompleted(next, scenarioId)
+      if (reachedHistory) next = withEraCompleted(next, scenarioId)
       if (next !== p) saveProfile(next)
       return next
     })
-  }, [scenarioId, state.visited, reachedReflection])
+  }, [scenarioId, state.visited, reachedHistory])
 
   // Read the new screen whenever it changes (or when the toggle turns on).
   // Runs after render, so the DOM already shows the new screen.
@@ -135,9 +170,9 @@ export default function App() {
   // Read a dialog (source record or question) when it opens; go back to silence when it closes.
   useEffect(() => {
     if (!enabled) return
-    if (openSourceId || termId || confirmHome || confirmStartOver || aboutOpen || journalOpen) speak(collectScreenText(document.querySelector('dialog[open]') ?? undefined))
+    if (openSourceId || termId || confirmHome || confirmStartOver || aboutOpen || journalOpen || teacherOpen) speak(collectScreenText(document.querySelector('dialog[open]') ?? undefined))
     else stop()
-  }, [enabled, openSourceId, termId, confirmHome, confirmStartOver, aboutOpen, journalOpen, speak, stop])
+  }, [enabled, openSourceId, termId, confirmHome, confirmStartOver, aboutOpen, journalOpen, teacherOpen, speak, stop])
 
   // Leaving or switching the scenario closes any open panel.
   useEffect(() => {
@@ -147,6 +182,8 @@ export default function App() {
     setJournalTipDone(false)
     setSavingTipDone(false)
     setNotes(scenario ? loadNotes(scenario.id) : {})
+    setLetter(scenario?.letters ? loadLetter(scenario.id) : null)
+    setAnswers(scenario ? loadAnswers(scenario.id) : {})
   }, [scenario])
 
   const warnings = scenario
@@ -227,6 +264,20 @@ export default function App() {
           />
         )
         break
+      case 'write':
+        body = scenario.letters ? (
+          <Write
+            // A fresh draft (after the random draw) keeps the same screen; a new era starts clean.
+            key={scenario.id}
+            scenario={{ ...scenario, letters: scenario.letters }}
+            draft={letter}
+            onChange={changeLetter}
+            talkLog={state.talkLog}
+            playerName={profile?.name}
+            onSealed={() => dispatch({ type: 'sealed' })}
+          />
+        ) : null
+        break
       case 'decision':
         body = (
           <Decision
@@ -241,15 +292,15 @@ export default function App() {
         body = <Outcome scenario={scenario} outcomeId={screen.outcomeId} onNext={() => dispatch({ type: 'outcome-next' })} />
         break
       case 'reveal':
-        body = <Reveal scenario={scenario} onNext={() => dispatch({ type: 'reveal-next' })} />
-        break
-      case 'reflection':
         body = (
-          <Reflection
+          <Reveal
             scenario={scenario}
             outcomeId={screen.outcomeId}
             visited={state.visited}
             playerName={profile?.name}
+            letter={letter}
+            answers={answers}
+            onChangeAnswer={changeAnswer}
             onRestart={() => dispatch({ type: 'restart' })}
             onQuit={() => dispatch({ type: 'quit' })}
           />
@@ -264,10 +315,11 @@ export default function App() {
     : []
   const themeItem: MenuItem = { id: 'light-mode', label: 'Light mode', glyph: '☀', checked: lightMode.theme === 'light', onSelect: lightMode.toggle }
   const aboutItem: MenuItem = { id: 'about', label: 'About this game', glyph: 'ⓘ', onSelect: () => setAboutOpen(true) }
+  const teacherItem: MenuItem = { id: 'teachers', label: 'For teachers', glyph: '📋', onSelect: () => setTeacherOpen(true) }
   const startOverItem: MenuItem = { id: 'start-over', label: 'Start over', glyph: '↺', danger: true, onSelect: () => setConfirmStartOver(true) }
   let menuItems: MenuItem[]
   if (stage === 'title' || !profile) {
-    menuItems = [...readAloudItems, themeItem, aboutItem, ...(profile ? [startOverItem] : [])]
+    menuItems = [...readAloudItems, themeItem, aboutItem, teacherItem, ...(profile ? [startOverItem] : [])]
   } else if (stage === 'character') {
     menuItems = [
       { id: 'journey', label: scenario ? 'Back to your journey' : 'Choose an era', glyph: '✦', onSelect: () => setStage('game') },
@@ -275,6 +327,7 @@ export default function App() {
       ...readAloudItems,
       themeItem,
       aboutItem,
+      teacherItem,
       startOverItem,
     ]
   } else {
@@ -284,6 +337,7 @@ export default function App() {
       ...readAloudItems,
       themeItem,
       aboutItem,
+      teacherItem,
       startOverItem,
     ]
   }
@@ -302,7 +356,7 @@ export default function App() {
 
   return (
     <SourceViewerContext.Provider value={setOpenSourceId}>
-      <JourneyContext.Provider value={{ furthest: state.furthest, goTo: (step) => dispatch({ type: 'go-to-step', step }) }}>
+      <JourneyContext.Provider value={{ steps: journeyFor(scenario), furthest: state.furthest, goTo: (step) => dispatch({ type: 'go-to-step', step }) }}>
       <GlossaryContext.Provider value={glossary}>
         {stage === 'game' && profile && (
           <AppHeader
@@ -366,8 +420,24 @@ export default function App() {
             notes={notes}
             onChangeNote={changeNote}
             onClose={() => setJournalOpen(false)}
+            letter={letter}
+            playerName={profile?.name}
+            onGoToWrite={
+              state.furthest >= JOURNEY.indexOf('write')
+                ? () => {
+                    setJournalOpen(false)
+                    dispatch({ type: 'go-to-step', step: 'write' })
+                  }
+                : undefined
+            }
           />
         )}
+        <TeacherDialog
+          open={teacherOpen}
+          scenarios={scenarios.flatMap((s) => (s.scenario ? [s.scenario] : []))}
+          currentId={scenario?.id ?? null}
+          onClose={() => setTeacherOpen(false)}
+        />
         <SourcePanel sourceId={openSourceId} source={openSource} onClose={() => setOpenSourceId(null)} />
         </GlossaryContext.Provider>
       </JourneyContext.Provider>

@@ -5,10 +5,10 @@ import { useJourney } from './JourneyContext'
 const LABELS: Record<JourneyStep, string> = {
   briefing: 'Briefing',
   people: 'People',
+  write: 'Write',
   decision: 'Decision',
   outcome: 'Outcome',
   history: 'History',
-  reflect: 'Reflect',
 }
 
 interface Props {
@@ -30,20 +30,22 @@ interface Props {
  * reached yet are locked, in the same dashed style as locked journal pages.
  */
 function JourneyTracker({ step }: { step: JourneyStep }) {
-  const { furthest, goTo } = useJourney()
+  const { steps, furthest, goTo } = useJourney()
+  // Indexes are positions in the full JOURNEY, so a hidden Write step never shifts what is reached.
   const current = JOURNEY.indexOf(step)
   const reached = Math.max(furthest, current)
   return (
     <nav aria-label="Your journey">
       <ol className="journey">
-        {JOURNEY.map((id, i) => {
+        {steps.map((id, n) => {
+          const i = JOURNEY.indexOf(id)
           const isCurrent = i === current
           const locked = i > reached
           const label = LABELS[id]
           const inner = (
             <>
               <span className="journey-gem" aria-hidden="true">
-                {locked ? '🔒' : i < current ? '✓' : i + 1}
+                {locked ? '🔒' : i < current ? '✓' : n + 1}
               </span>
               <span className="journey-label">{label}</span>
             </>
