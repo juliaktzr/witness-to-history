@@ -6235,3 +6235,279 @@ details.assignment-card[open] > summary {
     font-size: 0.8rem;
   }
 }
+
+/* =====================================================================
+   Header controls: player chip, Journal, and Menu, after Apple's HIG.
+   - One family: the same capsule shape, 44px height (the minimum touch
+     target), system font, and a translucent "glass" material over the
+     header, so the three read as a set rather than three styles.
+   - Feedback on press, not release: a quick 0.96 scale-down on :active,
+     then a soft settle back (no overshoot: nothing was flung).
+   - Hover only where a real pointer exists; keyboard focus gets a clear ring.
+   - Honors reduced motion, reduced transparency, and higher contrast.
+   ===================================================================== */
+
+.app-header {
+  --hdr-glass: rgba(255, 236, 200, 0.07);
+  --hdr-glass-hover: rgba(255, 236, 200, 0.13);
+  --hdr-glass-press: rgba(255, 236, 200, 0.18);
+  --hdr-edge: rgba(231, 193, 115, 0.3);
+  --hdr-highlight: rgba(255, 240, 210, 0.14);
+  --hdr-ink: #f6ead2;
+  --hdr-ink-2: #e7c173;
+}
+
+.app-header-actions {
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.app-header :is(.player-chip, .game-menu-button),
+.game-menu-float .game-menu-button {
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 1px solid var(--hdr-edge, rgba(231, 193, 115, 0.3));
+  border-radius: 999px;
+  background: var(--hdr-glass, rgba(255, 236, 200, 0.07));
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 var(--hdr-highlight, rgba(255, 240, 210, 0.14)),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  color: var(--hdr-ink, #f6ead2);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* Release: settle back smoothly (critically damped feel, no bounce). */
+  transition:
+    transform 260ms cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.app-header .game-menu-button,
+.game-menu-float .game-menu-button {
+  gap: 0.45rem;
+  padding: 0 1rem 0 0.9rem;
+}
+
+.app-header .journal-header-btn > span[aria-hidden='true'] {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.app-header .game-menu-bars span {
+  width: 1rem;
+  height: 1.75px;
+}
+
+/* The player chip: avatar in a gold ring, name over level. */
+.app-header .player-chip {
+  gap: 0.55rem;
+  padding: 0 0.95rem 0 4px;
+}
+
+.app-header .player-chip-avatar {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid #e7c173;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+.app-header .player-chip-text {
+  gap: 1px;
+  line-height: 1.1;
+}
+
+.app-header .player-chip-name {
+  max-width: 7.5rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-header .player-chip-level {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--hdr-ink-2, #e7c173);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-header :is(.player-chip, .game-menu-button):not([aria-expanded='true']):hover,
+  .game-menu-float .game-menu-button:not([aria-expanded='true']):hover {
+    background: var(--hdr-glass-hover, rgba(255, 236, 200, 0.13));
+    border-color: rgba(231, 193, 115, 0.5);
+    box-shadow:
+      inset 0 1px 0 var(--hdr-highlight, rgba(255, 240, 210, 0.14)),
+      0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Press: respond the instant the pointer goes down. */
+.app-header :is(.player-chip, .game-menu-button):active,
+.game-menu-float .game-menu-button:active {
+  transform: scale(0.96);
+  background: var(--hdr-glass-press, rgba(255, 236, 200, 0.18));
+  transition:
+    transform 90ms ease-out,
+    background-color 90ms ease-out;
+}
+
+/* Menu open: a filled gold capsule, the one "selected" state in the bar. */
+.app-header .game-menu-button[aria-expanded='true'],
+.game-menu-float .game-menu-button[aria-expanded='true'] {
+  border-color: #f0d08c;
+  background: linear-gradient(180deg, #ecd08a, #c49645);
+  color: #24170a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 10px rgba(255, 180, 70, 0.25);
+}
+
+.app-header :is(.player-chip, .game-menu-button):focus-visible,
+.game-menu-float .game-menu-button:focus-visible {
+  outline: 2.5px solid var(--candle, #ffcf7a);
+  outline-offset: 2px;
+}
+
+/* Light mode: frosted white glass with ink text. */
+:root[data-theme='light'] .app-header {
+  --hdr-glass: rgba(255, 255, 255, 0.6);
+  --hdr-glass-hover: rgba(255, 255, 255, 0.85);
+  --hdr-glass-press: rgba(243, 227, 196, 0.95);
+  --hdr-edge: rgba(122, 86, 30, 0.22);
+  --hdr-highlight: rgba(255, 255, 255, 0.9);
+  --hdr-ink: #1d1a14;
+  --hdr-ink-2: #7a4a12;
+}
+
+:root[data-theme='light'] .app-header :is(.player-chip, .game-menu-button):not([aria-expanded='true']),
+:root[data-theme='light'] .game-menu-float .game-menu-button:not([aria-expanded='true']) {
+  background: var(--hdr-glass);
+  box-shadow:
+    inset 0 1px 0 var(--hdr-highlight),
+    0 1px 2px rgba(90, 61, 20, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='light'] .app-header :is(.player-chip, .game-menu-button):not([aria-expanded='true']):hover,
+  :root[data-theme='light'] .game-menu-float .game-menu-button:not([aria-expanded='true']):hover {
+    background: var(--hdr-glass-hover);
+    border-color: rgba(122, 86, 30, 0.4);
+  }
+}
+
+:root[data-theme='light'] .game-menu-float {
+  --hdr-glass: rgba(255, 255, 255, 0.6);
+  --hdr-glass-hover: rgba(255, 255, 255, 0.85);
+  --hdr-edge: rgba(122, 86, 30, 0.22);
+  --hdr-highlight: rgba(255, 255, 255, 0.9);
+  --hdr-ink: #1d1a14;
+}
+
+/* Small phones: tighter capsules; the chip already drops its text below 36rem. */
+@media (max-width: 30rem) {
+  .app-header-actions {
+    gap: 0.35rem;
+  }
+
+  .app-header .game-menu-button,
+  .game-menu-float .game-menu-button {
+    padding: 0 0.8rem 0 0.7rem;
+  }
+
+  .app-header .player-chip {
+    padding-right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header :is(.player-chip, .game-menu-button),
+  .app-header :is(.player-chip, .game-menu-button):active,
+  .game-menu-float .game-menu-button,
+  .game-menu-float .game-menu-button:active {
+    transform: none;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-header :is(.player-chip, .game-menu-button):not([aria-expanded='true']),
+  .game-menu-float .game-menu-button:not([aria-expanded='true']) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #2a1f14;
+  }
+
+  :root[data-theme='light'] .app-header :is(.player-chip, .game-menu-button):not([aria-expanded='true']),
+  :root[data-theme='light'] .game-menu-float .game-menu-button:not([aria-expanded='true']) {
+    background: #fffaf0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .app-header :is(.player-chip, .game-menu-button),
+  .game-menu-float .game-menu-button {
+    border: 1.5px solid #e7c173;
+  }
+
+  :root[data-theme='light'] .app-header :is(.player-chip, .game-menu-button),
+  :root[data-theme='light'] .game-menu-float .game-menu-button {
+    border-color: #5a3d14;
+  }
+}
+
+/* Compact width (phones): Journal and Menu become 44px icon-only circles,
+   like toolbar buttons on iPhone, so the title keeps its room. The words
+   stay in the DOM (visually hidden) and still name the buttons. */
+@media (max-width: 30rem) {
+  .app-header .game-menu-button {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .app-header .game-menu-button .game-menu-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .app-header .player-chip {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* The tracker gained a sixth step (Write): tighten it so it fits at 360px. */
+  .journey {
+    gap: 0.1rem;
+    padding: 0.25rem;
+  }
+
+  .journey-step {
+    padding: 0.2rem;
+  }
+
+  /* Other steps share whatever room the current one leaves. */
+  .journey-step:not(.is-current) {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.2rem 0;
+  }
+
+  .journey-step.is-current {
+    padding-right: 0.5rem;
+  }
+}
