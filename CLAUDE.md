@@ -53,8 +53,19 @@ Students understand that historical figures made decisions under real constraint
 - Vite + React + TypeScript
 - Content lives in `content/scenarios/<scenario-id>.json`, following `CONTENT_SCHEMA.md`
 - Validate content against the schema on load and show clear errors (the content authors are not programmers)
-- No backend. Static site deployed free via GitHub Pages
+- Hosted free on **Vercel** (not GitHub Pages). Vite builds the static site; files in `/api` become Vercel serverless functions. There is one: `api/react.ts` (see "AI replies" below). No database, no login: student work stays in the browser's localStorage
+- Town Meeting Letters content lives in `content/letters/<scenario-id>.json` (kept out of the scenario JSON so `npm run convert` never overwrites it). A scenario without that file plays without the Write step
 - Public domain images only (Library of Congress, National Archives, Wikimedia Commons public domain)
+
+## AI replies
+- `POST /api/react` (`api/react.ts`) reads a student's finished letter or public notice and returns one short, in-character "Imagined reply" from the person they wrote to (two with one revision). It is not a chat.
+- It receives only the writing, the quoted evidence lines, and the scenario/assignment IDs. Never the student's name, sign-off, profile, or notes. Persona details come from the content files on the server. Nothing is logged or stored.
+- Environment variables (Vercel → Project → Settings → Environment Variables; never commit them):
+  - `GEMINI_API_KEY`: Google AI Studio key (free tier)
+  - `GEMINI_MODEL`: the Gemini model name to call
+  - `AI_ENABLED`: must be `true` for any Gemini call
+- **Off switch:** set `AI_ENABLED` to `false` (or remove it) and redeploy. Env var changes only apply to new deployments. With it off, students always get the pre-written reply for their assignment.
+- Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 8 seconds. The Carnegie assignment (Homestead #6) never calls the AI.
 
 ## Working rules for AI coding sessions
 - Work in small, testable steps. Propose a plan before large changes.

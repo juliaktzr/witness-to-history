@@ -1,0 +1,84 @@
+{
+  "noticePlace": "on the meeting house door",
+  "studentRole": "a townsperson before the town meeting",
+  "reflectionQuestion": "Look back at what you wrote before the vote. What did you get right? What could nobody have known in early 1775?",
+  "assignments": [
+    {
+      "id": "a1",
+      "to": "Mr. Hale",
+      "task": "Convince him to stop selling British goods and stand with the agreement.",
+      "replyFrom": "merchant",
+      "direct": true,
+      "side": "Enforce",
+      "aiReply": true,
+      "fallback": "Mr. Hale reads your letter twice, then folds it into his apron. \"You make the cause sound simple, and maybe it is. But you are not the one with shelves of cloth I already paid for. Tell me who pays my debts if I do as you ask, and I will listen.\""
+    },
+    {
+      "id": "a2",
+      "to": "The Committee of Inspection",
+      "task": "Ask them not to publish Mr. Hale's name, and explain why.",
+      "replyFrom": "committee",
+      "direct": true,
+      "side": "Ease",
+      "aiReply": true,
+      "fallback": "Mrs. Porter reads your letter at the committee table. \"I have known Mr. Hale twenty years, and I take no pleasure in this. But if we excuse him, the next town excuses theirs. Give me a reason that would not excuse everyone else too.\""
+    },
+    {
+      "id": "a3",
+      "to": "Mr. Bray",
+      "task": "He says nobody at the meeting will ask him. Persuade him to speak up, and tell him which side to take.",
+      "replyFrom": "farmer",
+      "direct": true,
+      "side": "Open",
+      "aiReply": true,
+      "fallback": "Mr. Bray turns your letter over in his rough hands. \"You want me to stand up at the meeting? Men like me don't usually get asked. I'll think on it, but remember what it costs me if Mr. Hale calls in what I owe.\""
+    },
+    {
+      "id": "a4",
+      "to": "Your cousin in London",
+      "task": "Explain why your town is refusing British goods, even though it hurts people you know.",
+      "replyFrom": "your cousin in London",
+      "replyRole": "the student's cousin, a Londoner who knows only what London newspapers and merchants say about the colonies, and nothing about later events",
+      "stageStart": "An answer from London would take months to cross the ocean, but you can guess what your cousin might write.",
+      "direct": false,
+      "side": "Enforce",
+      "aiReply": true,
+      "fallback": "An answer from London would take months to cross the ocean, but you can guess what your cousin might write. \"Here they call the colonies ungrateful children. Your letter made me wonder if they are wrong. But Parliament does not like to look weak, and I fear this will not end quietly.\""
+    },
+    {
+      "id": "a5",
+      "to": "Your neighbors",
+      "task": "Warn them what strict enforcement will cost families like the Hales and the Brays.",
+      "replyFrom": "committee",
+      "postedNote": "reads it posted in town",
+      "direct": false,
+      "side": "Ease",
+      "aiReply": true,
+      "fallback": "Mrs. Porter stops to read your notice. \"Every word of this is true, and it is still not enough. A boycott with exceptions is a boycott nobody fears. What would you have us do instead that Parliament would notice?\""
+    },
+    {
+      "id": "a6",
+      "to": "Your neighbors",
+      "task": "Urge them to hold firm, because a boycott nobody enforces is no boycott at all.",
+      "replyFrom": "farmer",
+      "postedNote": "reads it posted in town",
+      "direct": false,
+      "side": "Enforce",
+      "aiReply": true,
+      "fallback": "Mr. Bray reads your notice and rubs his jaw. \"Easy to say hold firm when you don't owe Mr. Hale for seed. I'm with the cause. I just want someone at that meeting to remember spring planting.\""
+    }
+  ],
+  "challengeCards": [
+    "What would Mr. Hale say if he read this?",
+    "How would Mrs. Porter answer this writer?",
+    "Would this help Mr. Bray or hurt him? How?",
+    "Which piece of evidence is the strongest? Why?",
+    "What did this writer not know in 1775?",
+    "Mr. Hale and Mrs. Porter both thought they were doing the right thing. What was each of them most afraid of?",
+    "Was there a choice here with no cost to anyone? What does that tell you about the decisions people faced?",
+    "Find someone who argued the opposite side. What do the two of you agree on?",
+    "If Britain sent soldiers next month, would this argument still hold up?",
+    "Is this writer arguing for what is right, or for what will work? Can it be both?",
+    "Would you sign your real name to this if every neighbor could read it? Why or why not?"
+  ]
+}

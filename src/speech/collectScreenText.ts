@@ -16,6 +16,7 @@ export function collectScreenText(root: ParentNode = document): string[] {
     if (el.closest('.sources')) continue // citations are for the source panel, not for listening
     if (el.tagName === 'DD') continue // read together with its <dt> below
     if (el.closest('[aria-hidden="true"]')) continue
+    if (el.closest('[data-read-skip]')) continue // the student's own writing and long pick lists
     if (el.tagName === 'BUTTON' && !el.classList.contains('btn-choice')) continue // card buttons repeat the name
 
     const text = (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\s+/g, ' ').trim()

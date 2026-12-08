@@ -4,7 +4,7 @@
 
 export interface PlayerProfile {
   name: string
-  /** Scenario IDs the student has played through to the reflection. */
+  /** Scenario IDs the student has played through to History, the last screen. */
   erasCompleted: string[]
   /** "<scenarioId>:<figureId>" for every figure the student has talked to. */
   figuresMet: string[]

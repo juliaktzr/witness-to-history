@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/react.ts": {
+      "includeFiles": "content/{scenarios,letters}/*.json",
+      "maxDuration": 15
+    }
+  }
+}

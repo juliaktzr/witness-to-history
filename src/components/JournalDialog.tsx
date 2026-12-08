@@ -1,8 +1,14 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { isPlaceholder, type Scenario } from '../content/types'
+import type { LetterDraft } from '../engine/letters'
 import { GENERAL_NOTES, type Notes } from '../engine/notes'
 import type { TalkEntry } from '../engine/state'
+import { AssignmentCard } from './AssignmentCard'
 import { ContentImage } from './ContentImage'
+import { LetterArtifact } from './LetterArtifact'
+
+/** Page ID for the student's Town Meeting letter or notice. */
+export const LETTER_PAGE = '__letter'
 
 interface Props {
   open: boolean
@@ -13,6 +19,11 @@ interface Props {
   notes: Notes
   onChangeNote: (pageId: string, text: string) => void
   onClose: () => void
+  /** The Town Meeting piece, if this scenario has letters content. */
+  letter?: LetterDraft | null
+  playerName?: string
+  /** Opens the Write step. Undefined while it is still locked. */
+  onGoToWrite?: () => void
 }
 
 /** The conversations for one figure, split into separate talks. */
@@ -33,12 +44,14 @@ function talksWith(log: TalkEntry[], figureId: string): TalkEntry[][] {
  * and shows everything they said plus the student's notes. Tabs follow the
  * ARIA tabs pattern: arrow keys move between pages.
  */
-export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChangeNote, onClose }: Props) {
+export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChangeNote, onClose, letter, playerName, onGoToWrite }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const baseId = useId()
   const figures = scenario.figures
-  const pageIds = [GENERAL_NOTES, ...figures.map((f) => f.id)]
+  const letters = scenario.letters
+  const pageIds = [GENERAL_NOTES, ...(letters ? [LETTER_PAGE] : []), ...figures.map((f) => f.id)]
+  const letterTitle = letter?.form === 'notice' ? 'My public notice' : 'My letter'
   const [current, setCurrent] = useState<string>(figureId ?? GENERAL_NOTES)
 
   useEffect(() => {
@@ -69,7 +82,7 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
   }
 
   const figure = figures.find((f) => f.id === current)
-  const pageId = figure ? figure.id : GENERAL_NOTES
+  const pageId = figure ? figure.id : current === LETTER_PAGE && letters ? LETTER_PAGE : GENERAL_NOTES
   const unlocked = !figure || isUnlocked(figure.id)
 
   function notesBox(label: string, hint: string) {
@@ -94,7 +107,32 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
   }
 
   let page
-  if (!figure) {
+  if (pageId === LETTER_PAGE && letters) {
+    const assignment = letters.assignments.find((a) => a.id === letter?.assignmentId)
+    if (letter?.sealed && assignment && letter.form) {
+      page = (
+        <>
+          <AssignmentCard assignment={assignment} className="parchment" />
+          <LetterArtifact scenario={scenario} assignment={assignment} draft={letter} playerName={playerName} />
+        </>
+      )
+    } else {
+      page = (
+        <div className="journal-locked">
+          <p>
+            <span aria-hidden="true">✒</span> Still writing.
+          </p>
+          {onGoToWrite ? (
+            <button type="button" className="btn btn-small" onClick={onGoToWrite}>
+              Go back to Write
+            </button>
+          ) : (
+            <p className="muted">You'll get a request from the town after you talk to people.</p>
+          )}
+        </div>
+      )
+    }
+  } else if (!figure) {
     page = notesBox(
       'My notes',
       'Write anything you notice about this time and place: what is going on, who has power, what people are afraid of.',
@@ -179,7 +217,9 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
                   className={`journal-tab ${locked ? 'is-locked' : ''}`}
                   onClick={() => setCurrent(id)}
                 >
-                  {f ? (
+                  {id === LETTER_PAGE ? (
+                    <span className="journal-tab-icon" aria-hidden="true">{letter?.form === 'notice' ? '📜' : '✉️'}</span>
+                  ) : f ? (
                     locked ? (
                       <span className="journal-tab-icon" aria-hidden="true">🔒</span>
                     ) : (
@@ -188,7 +228,7 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
                   ) : (
                     <span className="journal-tab-icon" aria-hidden="true">📝</span>
                   )}
-                  <span>{f ? f.name : 'My notes'}</span>
+                  <span>{id === LETTER_PAGE ? letterTitle : f ? f.name : 'My notes'}</span>
                   {locked && <span className="visually-hidden"> (locked)</span>}
                 </button>
               )

@@ -66,7 +66,11 @@ export function AboutDialog({ open, scenario, onClose }: Props) {
               from. Portraits of made-up characters are drawings, not pictures of real people.
             </dd>
             <dt>Your progress</dt>
-            <dd>Your name, character, and progress are saved only on this device. Nothing is sent anywhere.</dd>
+            <dd>
+              Your name, character, and progress are saved only on this device. When you send a letter or notice to a
+              character, only its words and the lines you quoted are sent to an AI to write the imagined reply. Your name
+              is never sent, and nothing is stored.
+            </dd>
           </dl>
           <div className="frame-actions">
             <button type="button" className="btn btn-primary" onClick={onClose} autoFocus>

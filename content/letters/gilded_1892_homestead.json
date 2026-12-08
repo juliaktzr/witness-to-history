@@ -1,0 +1,84 @@
+{
+  "noticePlace": "around town",
+  "studentRole": "an assistant to Mr. Whitcomb, the assistant superintendent",
+  "reflectionQuestion": "Look back at what you wrote before the vote. What did you get right? What could nobody have known in June 1892?",
+  "assignments": [
+    {
+      "id": "a1",
+      "to": "Mr. Frick",
+      "task": "Argue that the company should meet the union in the middle and keep talking.",
+      "replyFrom": "manager",
+      "postedNote": "reads it before passing it on to Mr. Frick, who never replies himself",
+      "direct": false,
+      "side": "Compromise",
+      "aiReply": true,
+      "fallback": "Mr. Whitcomb reads your letter before sending it on. \"Sensible, and that is the trouble. Mr. Frick does not think this is about the dollar. He thinks it is about who runs the works. I will send it, but do not expect him to meet anyone in the middle.\""
+    },
+    {
+      "id": "a2",
+      "to": "Mr. Frick",
+      "task": "Argue that the company should hold firm at $23 but keep the mill open.",
+      "replyFrom": "manager",
+      "postedNote": "reads it before passing it on to Mr. Frick, who never replies himself",
+      "direct": false,
+      "side": "Hold firm",
+      "aiReply": true,
+      "fallback": "Mr. Whitcomb nods slowly as he reads. \"Holding at $23 while the furnaces run would buy time. But the company has already built that fence around the works. Nobody builds a fence like that to keep talking. I will send it on.\""
+    },
+    {
+      "id": "a3",
+      "to": "Mr. Evans and the union lodge",
+      "task": "Persuade the union to accept $23 before the contract runs out.",
+      "replyFrom": "roller",
+      "direct": true,
+      "side": "Company",
+      "aiReply": true,
+      "fallback": "Mr. Evans reads your letter outside the lodge. \"Accept $23, and next year it is $21. That floor is all that gets my family through a bad winter. If the company wanted peace, why did it build Fort Frick?\""
+    },
+    {
+      "id": "a4",
+      "to": "The people of Homestead",
+      "task": "Explain why the town should stand with the workers.",
+      "replyFrom": "manager",
+      "postedNote": "reads it posted in town",
+      "direct": false,
+      "side": "Workers",
+      "aiReply": true,
+      "fallback": "Mr. Whitcomb pulls your notice off the post and reads it. \"Stirring words, and the town may well listen. But if the town stands between the company and its property, someone will send for guards, and then it is not words anymore.\""
+    },
+    {
+      "id": "a5",
+      "to": "Laborers outside the union, like Mrs. Novak's husband",
+      "task": "Tell them whether to stand with the union if it strikes, and why.",
+      "replyFrom": "boarder",
+      "direct": true,
+      "side": "Open",
+      "aiReply": true,
+      "fallback": "Mrs. Novak reads your letter at her kitchen table. \"The union never asked my husband in. Still, he says if the mill stops, it stops for everyone. What you write is easy on paper. On our street it means a winter with no pay.\""
+    },
+    {
+      "id": "a6",
+      "to": "Mr. Carnegie, in Scotland",
+      "task": "Tell him what is happening at Homestead and what he should do about it.",
+      "replyFrom": "manager",
+      "postedNote": "comments on it, because no answer comes from Scotland",
+      "direct": false,
+      "side": "Open",
+      "aiReply": false,
+      "fallback": "No answer comes from Scotland before the contract runs out. When you ask Mr. Whitcomb, he shrugs. \"Mr. Carnegie chose Mr. Frick and left him in charge for the summer. Whatever happens here, he will read about it later.\""
+    }
+  ],
+  "challengeCards": [
+    "What would Mr. Evans say if he read this?",
+    "Does this writer think about families like Mrs. Novak's? Where?",
+    "How would Mr. Frick answer this?",
+    "Which piece of evidence is the strongest? Why?",
+    "What did this writer not know in June 1892?",
+    "Mr. Frick believed the company had the right to run its own works. The workers believed they had earned a say in how it ran. Which argument do you find stronger, and why?",
+    "Mrs. Novak's husband was not in the union, but men like him joined the strike anyway. Why might workers left out of a union still stand with it?",
+    "Find someone who argued the opposite side. What do the two of you agree on?",
+    "Is this argument really about one dollar a ton, or something bigger? Explain.",
+    "In this writer's plan, who has power and who doesn't?",
+    "Mr. Carnegie is far away. Does that change who is responsible for what happens?"
+  ]
+}
