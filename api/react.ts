@@ -6,6 +6,8 @@
  * the browser shows the pre-written reply instead. Nothing is logged or stored.
  *
  * Environment variables (Vercel project settings, never committed):
+ *   AI_ENABLED       must be "true" to call Gemini at all. Anything else (or unset)
+ *                    means every student gets the pre-written reply: the off switch.
  *   GEMINI_API_KEY   Google AI Studio key (free tier)
  *   GEMINI_MODEL     a current free-tier Flash model name
  *   ALLOWED_ORIGINS  optional, comma-separated extra origins allowed to call this
@@ -204,10 +206,36 @@ const SAFETY = ['HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_C
   (category) => ({ category, threshold: 'BLOCK_LOW_AND_ABOVE' }),
 )
 
+/** The off switch: only "true" (and a key) turns the AI on. */
+export function aiEnabled(): boolean {
+  return process.env.AI_ENABLED?.trim().toLowerCase() === 'true' && !!process.env.GEMINI_API_KEY && !!process.env.GEMINI_MODEL
+}
+
+/** The reply itself is short (under 80 words, about 110 tokens). */
+const REPLY_TOKENS = 150
+
+/**
+ * Thinking tokens count against maxOutputTokens, so with a ~150-token cap a
+ * thinking model can spend it all and return nothing. Gemini 2.5 turns
+ * thinking off with thinkingBudget 0. Gemini 3 and later use thinkingLevel
+ * instead (sending both is a 400 error) and cannot turn thinking fully off,
+ * so they get the lowest level and some headroom; the reply is still held to
+ * 600 characters below.
+ */
+export function generationConfig(model: string) {
+  const base = { temperature: 0.7 }
+  const m = model.toLowerCase().replace(/^models\//, '')
+  if (/^gemini-(1\.|2\.0)/.test(m)) return { ...base, maxOutputTokens: REPLY_TOKENS }
+  if (/^gemini-2\.5/.test(m)) return { ...base, maxOutputTokens: REPLY_TOKENS, thinkingConfig: { thinkingBudget: 0 } }
+  // "minimal" is the lowest level on Gemini 3 Flash models, but Gemini 4 and 3.8 Flash only go down to "low".
+  const minimal = /^gemini-3\.[0-7]\b.*flash/.test(m) || /^gemini-3-flash/.test(m)
+  return { ...base, maxOutputTokens: REPLY_TOKENS + 450, thinkingConfig: { thinkingLevel: minimal ? 'minimal' : 'low' } }
+}
+
 async function callGemini(system: string, user: string): Promise<string | null> {
   const key = process.env.GEMINI_API_KEY
   const model = process.env.GEMINI_MODEL
-  if (!key || !model) return null
+  if (!aiEnabled() || !key || !model) return null
   const controller = new AbortController()
   // The browser gives up at 8 seconds, so there is no point waiting longer here.
   const timer = setTimeout(() => controller.abort(), 7000)
@@ -219,25 +247,21 @@ async function callGemini(system: string, user: string): Promise<string | null> 
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: 'user', parts: [{ text: user }] }],
         safetySettings: SAFETY,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 150,
-          // Thinking tokens count against the output cap; turn thinking off so the reply fits.
-          thinkingConfig: { thinkingBudget: 0 },
-        },
+        generationConfig: generationConfig(model),
       }),
       signal: controller.signal,
     })
     if (!res.ok) return null
     const data = (await res.json()) as {
       promptFeedback?: { blockReason?: string }
-      candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[]
+      candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[]
     }
     if (data.promptFeedback?.blockReason) return null
     const c = data.candidates?.[0]
     // SAFETY, MAX_TOKENS (cut off mid-sentence), RECITATION, etc. all fall back.
     if (!c || c.finishReason !== 'STOP') return null
     const text = (c.content?.parts ?? [])
+      .filter((p) => !p.thought)
       .map((p) => p.text ?? '')
       .join('')
       .trim()
@@ -277,6 +301,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!content || !assignment) return json(FALLBACK, 400)
   // Mr. Carnegie: never call the AI. The fixed reply is the point.
   if (!assignment.aiReply) return json(FALLBACK)
+  // Off switch (AI_ENABLED not "true", or no key): the pre-written reply, no Gemini call.
+  if (!aiEnabled()) return json(FALLBACK)
 
   const reply = await callGemini(systemPrompt(content.scenario, content.letters, assignment, body.form), userMessage(body))
   return json(reply ? { reply } : FALLBACK)
