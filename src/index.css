@@ -6738,47 +6738,6 @@ details.assignment-card[open] > summary {
   letter-spacing: 0.06em;
 }
 
-/* ---------- How each journey works (era select) ---------- */
-
-.how-it-works {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.4rem;
-  margin: 0 0 1.4rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.92rem;
-}
-
-.how-it-works li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
-  border: 1px solid rgba(201, 162, 90, 0.45);
-  border-radius: 999px;
-  background: rgba(20, 14, 7, 0.55);
-  color: #f1e4c6;
-}
-
-.how-num {
-  display: inline-grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: linear-gradient(#e9c57a, #b8862c);
-  color: #2a1a0a;
-  font-weight: 700;
-  font-size: 0.8rem;
-}
-
-:root[data-theme='light'] .how-it-works li {
-  background: #fbf3e1;
-  color: #2f2215;
-  border-color: #c9a25a;
-}
-
 /* ---------- Word-by-word dialogue ---------- */
 
 @media (prefers-reduced-motion: no-preference) {

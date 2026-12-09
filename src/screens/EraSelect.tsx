@@ -15,16 +15,6 @@ interface Props {
 export function EraSelect({ scenarios, completed, onChoose }: Props) {
   return (
     <Frame kicker="Witness to History" title="Choose a moment in time">
-      <ol className="how-it-works" aria-label="How each journey works">
-        {['Read the briefing', 'Meet the people', 'Make your case', 'Decide', 'See what really happened'].map((step, i) => (
-          <li key={step}>
-            <span className="how-num" aria-hidden="true">
-              {i + 1}
-            </span>
-            {step}
-          </li>
-        ))}
-      </ol>
       {scenarios.length === 0 && (
         <p className="placeholder">No scenarios found in content/scenarios.</p>
       )}
