@@ -6401,3 +6401,18 @@ details.assignment-card[open] > summary {
     text-align: left;
   }
 }
+
+@media screen and (min-width: 56rem) {
+  /* Briefing (wide page): the journey tracker and title use the same centred column as
+     every other screen, so they no longer jump sideways moving from Briefing to People. */
+  .frame.frame-wide > nav,
+  .frame.frame-wide > .frame-header {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .frame.frame-wide > .frame-header {
+    margin-bottom: var(--space-5);
+  }
+}
