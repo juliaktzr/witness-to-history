@@ -200,7 +200,6 @@ export function AvatarPicker({ open, prefs, onChange, onClose }: Props) {
           <h2 id="avatar-picker-title" className="source-panel-title">
             Dress your character
           </h2>
-          <p className="muted">This is you on the town map. It does not change the story.</p>
           <div className="avatar-preview">
             <Avatar prefs={prefs} title="Your character" />
           </div>
