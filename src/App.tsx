@@ -215,7 +215,9 @@ export default function App() {
       return
     }
     const left = JOURNEY[prev.furthest]
-    setRecapStep(left === 'history' ? null : left)
+    // Only twice per playthrough, so it doesn't nag: after the Briefing (with its primary sources)
+    // and after the People chapter. Write, Vote and Outcome no longer offer one.
+    setRecapStep(left === 'briefing' || left === 'people' ? left : null)
   }, [scenarioId, state.furthest])
 
   async function addRecap(step: RecapStep): Promise<string[]> {
