@@ -354,7 +354,11 @@ export default function App() {
   const readAloudItems: MenuItem[] = readAloud.supported
     ? [{ id: 'read-aloud', label: 'Read aloud', glyph: '🔊', checked: enabled, onSelect: readAloud.toggle }]
     : []
-  const themeItem: MenuItem = { id: 'light-mode', label: 'Light mode', glyph: '☀', checked: lightMode.theme === 'light', onSelect: lightMode.toggle }
+  // No On/Off pill: the label names the mode a tap switches to.
+  const themeItem: MenuItem =
+    lightMode.theme === 'light'
+      ? { id: 'light-mode', label: 'Dark mode', glyph: '☾', onSelect: lightMode.toggle }
+      : { id: 'light-mode', label: 'Light mode', glyph: '☀', onSelect: lightMode.toggle }
   const aboutItem: MenuItem = { id: 'about', label: 'About this game', glyph: 'ⓘ', onSelect: () => setAboutOpen(true) }
   const teacherItem: MenuItem = { id: 'teachers', label: 'For teachers', glyph: '📋', onSelect: () => setTeacherOpen(true) }
   const startOverItem: MenuItem = { id: 'start-over', label: 'Start over', glyph: '↺', danger: true, onSelect: () => setConfirmStartOver(true) }
