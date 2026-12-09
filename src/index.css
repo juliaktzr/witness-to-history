@@ -6416,3 +6416,23 @@ details.assignment-card[open] > summary {
     margin-bottom: var(--space-5);
   }
 }
+
+@media screen and (max-width: 30rem) {
+  /* Phone journal: the five page tabs stacked one per line and pushed the notes box
+     below the fold. Slightly tighter tabs fit two per row and keep a 44px tap height. */
+  .journal-tabs {
+    gap: var(--space-1) 0.3rem;
+  }
+
+  .journal-tab {
+    gap: 0.3rem;
+    min-height: var(--tap);
+    padding-right: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .journal-tab-portrait {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
