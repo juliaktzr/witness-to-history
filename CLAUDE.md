@@ -65,7 +65,7 @@ Students understand that historical figures made decisions under real constraint
   - `GEMINI_MODEL`: the Gemini model name to call
   - `AI_ENABLED`: must be `true` for any Gemini call
 - **Off switch:** set `AI_ENABLED` to `false` (or remove it) and redeploy. Env var changes only apply to new deployments. With it off, students always get the pre-written reply for their assignment.
-- Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 8 seconds. The Carnegie assignment (Homestead #6) never calls the AI.
+- Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 14 seconds (the server stops waiting on Google at 12). The Carnegie assignment (Homestead #6) never calls the AI.
 
 ## Working rules for AI coding sessions
 - Work in small, testable steps. Propose a plan before large changes.

@@ -567,6 +567,8 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
                 🪶
               </span>
               <p>{From} is reading…</p>
+              {/* Shown only if the reply takes a while, so a long wait still feels alive. */}
+              <p className="reading-wait-more muted">…and thinking over what you wrote.</p>
             </div>
           ) : (
             <ReplyCard from={from} text={latest.text} />

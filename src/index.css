@@ -6738,3 +6738,22 @@ details.assignment-card[open] > summary {
     filter: blur(2px);
   }
 }
+
+/* A second line appears only if the reply takes more than a few seconds. */
+.reading-wait-more {
+  opacity: 0;
+  animation: reading-more 400ms ease-out 4.5s forwards;
+}
+
+@keyframes reading-more {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-wait-more {
+    animation: none;
+    opacity: 1;
+  }
+}

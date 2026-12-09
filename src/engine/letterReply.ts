@@ -1,7 +1,8 @@
 import type { LetterAssignment, Scenario } from '../content/types'
 import type { LetterDraft, LetterReply } from './letters'
 
-const TIMEOUT_MS = 8000
+/** Just under the function's 15 second limit (vercel.json), and 2 seconds more than the server waits on Google. */
+const TIMEOUT_MS = 14000
 /** Keep the "is reading…" moment on screen at least this long, even when the fallback is instant. */
 const MIN_WAIT_MS = 1400
 const MAX_REPLY_CHARS = 600
