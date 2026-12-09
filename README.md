@@ -74,7 +74,7 @@ The game never fills in missing content on its own.
 Put image files in `public/images/<scenario-id>/` and write the path without a
 leading slash in the sheet, for example
 `images/rev_1775_boycott/a-political-lesson-1774.jpg`. The game prefixes the
-site's base path, so the same content works locally and on GitHub Pages. Full
+site's base path, so the same content works locally and on the live site. Full
 `https://` links also work, but self-hosting is more reliable on school
 networks. Keep each file under about 300 KB and 1200 px on the long side
 (`sips -Z 1200 file.jpg` on a Mac). Only public domain or "no known
@@ -134,9 +134,10 @@ browser's local storage. Nothing is sent anywhere.
 
 ## Deploying
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and
-publishes it to GitHub Pages. One-time setup in the repo: Settings > Pages >
-Source > "GitHub Actions".
+The site is hosted on Vercel at https://witness-to-history.vercel.app. Vercel
+builds and deploys every push to `main` automatically, and builds a preview URL
+for every other branch. The AI replies need three environment variables in
+Vercel; see "AI replies" in `CLAUDE.md`.
 
 ## Code map
 
