@@ -34,6 +34,8 @@ export interface LetterDraft {
   replies: LetterReply[]
   /** The student chose "Revise" after the first reply. */
   revised: boolean
+  /** The writing exactly as first sent, so the revision reply can see what changed. Never includes the name or sign-off. */
+  firstSent: string
   sealed: boolean
 }
 
@@ -59,6 +61,7 @@ export function newDraft(assignmentId: string, to: string): LetterDraft {
     evidence: [],
     replies: [],
     revised: false,
+    firstSent: '',
     sealed: false,
   }
 }
@@ -91,6 +94,7 @@ export function loadLetter(scenarioId: string): LetterDraft | null {
             .map((r: LetterReply) => ({ text: r.text, fallback: r.fallback === true }))
         : [],
       revised: p.revised === true,
+      firstSent: str(p.firstSent),
       sealed: p.sealed === true,
     }
   } catch {

@@ -1896,11 +1896,16 @@ body {
     font-variant: small-caps;
     letter-spacing: 0.08em;
     text-align: center;
+    break-after: avoid;
   }
 
+  /* Long paragraphs (the letter, the reveal) must be allowed to split across
+     columns and pages. Keeping them whole pushed them past the page and left
+     blank columns. Short labels stay with what follows instead. */
   .printable-summary p {
     margin: 0 0 0.5rem;
-    break-inside: avoid-column;
+    orphans: 3;
+    widows: 3;
   }
 
   .printable-summary ul {
@@ -6187,7 +6192,15 @@ details.assignment-card[open] > summary {
 /* ---------- The piece in the printed gazette ---------- */
 
 @media print {
-  .printable-summary .print-piece {
+  .printable-summary .print-question,
+  .printable-summary .print-signoff,
+  .printable-summary .print-assignment {
+    break-inside: avoid-column;
+    break-after: avoid;
+  }
+
+  .printable-summary .print-reply,
+  .printable-summary .print-footnotes li {
     break-inside: avoid-column;
   }
 

@@ -8,7 +8,7 @@ import { ReplyCard } from '../components/ReplyCard'
 import { capitalize, greetingFor, noticePlace, replyName } from '../content/letters'
 import type { LettersContent, Scenario } from '../content/types'
 import { evidenceGroups } from '../engine/evidence'
-import { getReply } from '../engine/letterReply'
+import { getReply, writingOf } from '../engine/letterReply'
 import {
   MAX_CHARS,
   MAX_EVIDENCE,
@@ -194,7 +194,9 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
     setSending(true)
     setView('reply')
     const reply = await getReply(scenario, assignment, sent)
-    onChange({ ...sent, replies: [...sent.replies, reply].slice(0, 2) })
+    // Keep the first version so the reply to a revision can see what changed.
+    const firstSent = sent.replies.length === 0 ? writingOf(sent) : sent.firstSent
+    onChange({ ...sent, firstSent, replies: [...sent.replies, reply].slice(0, 2) })
     setSending(false)
   }
 
@@ -405,7 +407,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
         {revising && draft.replies[0] && (
           <details className="first-reply">
             <summary>What {from} said</summary>
-            <ReplyCard from={From} text={draft.replies[0].text} />
+            <ReplyCard from={from} text={draft.replies[0].text} />
           </details>
         )}
 
@@ -567,7 +569,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
               <p>{From} is reading…</p>
             </div>
           ) : (
-            <ReplyCard from={From} text={latest.text} />
+            <ReplyCard from={from} text={latest.text} />
           )}
         </div>
         {sealing && (
