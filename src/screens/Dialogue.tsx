@@ -38,7 +38,7 @@ export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Prop
         </button>
       }
     >
-      <div className="speech">
+      <div className="speech" key={nodeId}>
         <div className="speaker">
           <ContentImage image={figure.portrait} label={`portrait of ${figure.name}`} className="portrait" />
           <span className="speaker-plinth" aria-hidden="true" />

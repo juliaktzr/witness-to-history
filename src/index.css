@@ -6596,3 +6596,163 @@ details.assignment-card[open] > summary {
 :root[data-theme='light'] .title-art::after {
   background: radial-gradient(ellipse 42% 60% at 50% 45%, rgba(246, 237, 216, 0.9), rgba(246, 237, 216, 0.3) 70%, transparent);
 }
+
+/* ---------- Source lists (redesign) ----------
+   "Based on" is now a short label over a tidy list, one source per line,
+   with the catalog titles shortened. No stray commas at line starts. */
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.7rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(122, 46, 14, 0.18);
+}
+
+.sources-label {
+  font-family: var(--display-sc);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources-list li {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+
+.sources .link-button {
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+/* ---------- Journal tips (redesign) ----------
+   The first-time tips used to hang down from the header and cover the page
+   title and tracker. On laptops they now sit in the bottom-left corner like a
+   toast, away from the Next button on the right. */
+
+.journal-tip {
+  position: fixed;
+  top: auto;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: auto;
+  width: min(20rem, calc(100vw - 2rem));
+  border-color: #2f2215;
+  background: #f6ecd4;
+  box-shadow:
+    inset 0 0 0 3px #f6ecd4,
+    inset 0 0 0 4px rgba(47, 34, 21, 0.45),
+    0 16px 36px -10px rgba(0, 0, 0, 0.65);
+}
+
+.journal-tip::before {
+  display: none;
+}
+
+/* Phones: a bottom sheet across the screen. While it is open the page gets
+   extra room at the bottom, so the Next button can still scroll above it. */
+@media (max-width: 36rem) {
+  .journal-tip {
+    top: auto;
+    bottom: 0.9rem;
+    left: 0.9rem;
+    right: 0.9rem;
+    width: auto;
+  }
+
+  body:has(.journal-tip) {
+    padding-bottom: 11rem;
+  }
+}
+
+/* ---------- Dialogue feel (redesign) ----------
+   Each new line is "written in": the speech card settles in and the words
+   are revealed left to right like ink, the portrait gives a small nod, and
+   the reply choices follow. All of it is skipped under reduced motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .speech .speech-bubble {
+    animation: speech-settle 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .speech .speech-bubble .lead {
+    -webkit-mask-image: linear-gradient(to right, #000 0 45%, transparent 55% 100%);
+    mask-image: linear-gradient(to right, #000 0 45%, transparent 55% 100%);
+    -webkit-mask-size: 240% 100%;
+    mask-size: 240% 100%;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    animation: ink-reveal 900ms 120ms ease-out both;
+  }
+
+  .speech .speaker .portrait {
+    animation: speaker-nod 520ms 80ms ease-out both;
+  }
+}
+
+@keyframes speech-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes ink-reveal {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes speaker-nod {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  35% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(0.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Engraved portraits sit on a paper mount instead of a bright spotlight disc. */
+.speaker .portrait,
+.figure-card .portrait {
+  border: 2px solid #2f2215;
+  box-shadow: 0 0 0 3px #e9dcbb, 0 0 0 4px #2f2215, 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Small text contrast (redesign) ---------- */
+
+.frame-kicker,
+.kicker {
+  opacity: 1;
+  letter-spacing: 0.12em;
+}
+
+.app-header-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
