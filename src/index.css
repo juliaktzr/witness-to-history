@@ -5964,24 +5964,6 @@ details.assignment-card[open] > summary {
   color: var(--hi, var(--accent));
 }
 
-.reply-tag {
-  padding: 0.25rem 0.7rem;
-  border: 1px solid #b8a382;
-  border-radius: 999px;
-  background: #f6ead0;
-  color: #5a3d14;
-  font-family: system-ui, sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.reply-tag-note {
-  margin: 0.6rem 0 0;
-  font-size: 0.95rem;
-  color: var(--text-muted, var(--muted));
-}
-
 .reply-text {
   margin: 0.8rem 0 0;
   padding: 0;
@@ -6736,5 +6718,24 @@ details.assignment-card[open] > summary {
     opacity: 0;
     transform: translateY(0.25em);
     filter: blur(2px);
+  }
+}
+
+/* A second line appears only if the reply takes more than a few seconds. */
+.reading-wait-more {
+  opacity: 0;
+  animation: reading-more 400ms ease-out 4.5s forwards;
+}
+
+@keyframes reading-more {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-wait-more {
+    animation: none;
+    opacity: 1;
   }
 }

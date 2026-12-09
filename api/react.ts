@@ -243,8 +243,10 @@ async function callGemini(system: string, user: string): Promise<string | null> 
   const model = process.env.GEMINI_MODEL
   if (!aiEnabled() || !key || !model) return null
   const controller = new AbortController()
-  // The browser gives up at 8 seconds, so there is no point waiting longer here.
-  const timer = setTimeout(() => controller.abort(), 7000)
+  // The browser gives up at 14 seconds, so stop waiting on Google at 12.
+  // (Gemini sometimes takes 7 to 10 seconds, especially after the function
+  // has been idle; the old 7 second limit turned those into fallbacks.)
+  const timer = setTimeout(() => controller.abort(), 12000)
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',

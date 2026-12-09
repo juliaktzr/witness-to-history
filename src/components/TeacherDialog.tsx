@@ -247,7 +247,7 @@ export function TeacherDialog({ open, scenarios, currentId, onClose }: Props) {
                 </section>
 
                 <p className="fine-print teacher-ai-note">
-                  Replies from characters are written by AI and labeled "Imagined reply." Students cannot chat with the AI.
+                  Replies from characters are written by AI. Students cannot chat with the AI.
                   It reads their finished piece and replies once, or twice if they revise. No student names are sent. If the
                   AI is unavailable, a pre-written reply is shown instead.
                 </p>

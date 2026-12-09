@@ -161,7 +161,7 @@ export function Reveal({ scenario, outcomeId, visited, playerName, letter, answe
             )}
             {letter.replies.length > 0 && (
               <div className="print-reply">
-                <p className="print-question">Imagined reply from {replyName(scenario, assignment)}</p>
+                <p className="print-question">Reply from {replyName(scenario, assignment)}</p>
                 <p className="print-answer">{letter.replies[letter.replies.length - 1].text}</p>
               </div>
             )}

@@ -45,7 +45,7 @@ Students understand that historical figures made decisions under real constraint
 ## Hard constraints
 - **Zero cost.** Every tool, library, host, asset, and data source must be free.
 - **Browser only.** No install, no login. Must work on a school Chromebook and on a phone.
-- **Core content is written by the Education students** and loaded from data files. AI-generated responses at runtime are allowed (for example, figures reacting to a student's own ideas), as long as they are clearly labeled as imagined. If authored content is missing, show an obvious placeholder.
+- **Core content is written by the Education students** and loaded from data files. AI-generated responses at runtime are allowed (for example, figures reacting to a student's own ideas). The game states in "About this game" that its characters are made up; replies are not separately tagged (team decision, Dec 9). If authored content is missing, show an obvious placeholder.
 - **Accessible and readable:** large text, high contrast, keyboard navigable, every image has alt text.
 - **Small and working beats large and broken.** Keep a deployable version working at all times.
 
@@ -58,14 +58,14 @@ Students understand that historical figures made decisions under real constraint
 - Public domain images only (Library of Congress, National Archives, Wikimedia Commons public domain)
 
 ## AI replies
-- `POST /api/react` (`api/react.ts`) reads a student's finished letter or public notice and returns one short, in-character "Imagined reply" from the person they wrote to (two with one revision). It is not a chat.
+- `POST /api/react` (`api/react.ts`) reads a student's finished letter or public notice and returns one short, in-character reply from the person they wrote to (two with one revision). It is not a chat.
 - It receives only the writing, the quoted evidence lines, and the scenario/assignment IDs. Never the student's name, sign-off, profile, or notes. Persona details come from the content files on the server. Nothing is logged or stored.
 - Environment variables (Vercel → Project → Settings → Environment Variables; never commit them):
   - `GEMINI_API_KEY`: Google AI Studio key (free tier)
   - `GEMINI_MODEL`: the Gemini model name to call
   - `AI_ENABLED`: must be `true` for any Gemini call
 - **Off switch:** set `AI_ENABLED` to `false` (or remove it) and redeploy. Env var changes only apply to new deployments. With it off, students always get the pre-written reply for their assignment.
-- Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 8 seconds. The Carnegie assignment (Homestead #6) never calls the AI.
+- Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 14 seconds (the server stops waiting on Google at 12). The Carnegie assignment (Homestead #6) never calls the AI.
 
 ## Working rules for AI coding sessions
 - Work in small, testable steps. Propose a plan before large changes.
