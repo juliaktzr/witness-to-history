@@ -6288,13 +6288,18 @@ details.assignment-card[open] > summary {
   /* Phone: the six-step journey tracker fit with 10px to spare too few. */
   @media (max-width: 36rem) {
     .journey {
-      gap: var(--space-1);
+      gap: 2px;
       padding: var(--space-1);
     }
 
-    .journey-step {
+    .journey-step.is-current {
       padding-left: 0.15rem;
-      padding-right: 0.15rem;
+      padding-right: 0.5rem;
+    }
+
+    .journey-step:not(.is-current) {
+      padding-left: 0.05rem;
+      padding-right: 0.05rem;
     }
 
     .journey-step.is-current {
