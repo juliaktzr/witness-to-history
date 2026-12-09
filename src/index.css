@@ -6441,3 +6441,80 @@ details.assignment-card[open] > summary {
     height: 1.75rem;
   }
 }
+
+/* ---------- Engraved town map (redesign) ---------- */
+
+.town-map {
+  border: 3px solid #2f2215;
+  outline: 1px solid rgba(201, 162, 90, 0.7);
+  outline-offset: 3px;
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+}
+
+.town-map::after {
+  opacity: 0.35;
+}
+
+/* Place names lettered onto the map, not stuck-on tags. */
+.town-map .place-label {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #2f2215;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0 0.2rem;
+  text-shadow:
+    0 0 2px #f1e4c6,
+    0 0 4px #f1e4c6,
+    0 0 6px #f1e4c6,
+    0 0 8px #f1e4c6;
+}
+
+.town-map .place-here {
+  font-style: normal;
+  font-family: var(--display-sc);
+  color: #7a2e0e;
+}
+
+.map-cartouche {
+  position: absolute;
+  left: 0.9rem;
+  top: 0.8rem;
+  max-width: 46%;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--display-sc);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  color: #2f2215;
+  background: rgba(244, 234, 210, 0.92);
+  border: 1px solid #2f2215;
+  box-shadow: inset 0 0 0 2px rgba(244, 234, 210, 0.92), inset 0 0 0 3px #2f2215;
+  pointer-events: none;
+}
+
+@media (max-width: 30rem) {
+  .town-map .place-label {
+    font-size: 0.72rem;
+  }
+
+  .map-cartouche {
+    display: none;
+  }
+}
+
+/* On the engraved map the character wears the same ink and wash as the art,
+   and the floating marker is a brass diamond instead of a bright green one. */
+.town-map .avatar-token .avatar-svg {
+  filter: sepia(0.35) saturate(0.85) drop-shadow(0 0 0.6px #2f2215) drop-shadow(0 0 0.6px #2f2215);
+}
+
+.town-map .avatar-token::before {
+  background: linear-gradient(135deg, #f1d68f, #b8862c);
+  border-color: #2f2215;
+  box-shadow: none;
+}

@@ -112,6 +112,8 @@ export function FigureHub({
             avatarPrefs={avatarPrefs}
             onArrive={handleArrive}
             onOpenFigure={handleOpenFigure}
+            era={scenario.year >= 1850 ? 'industrial' : 'colonial'}
+            caption={`${scenario.location} · ${scenario.year}`}
           />
           {unplaced.length > 0 && <p className="fine-print">Not on the map yet: {unplaced.map((f) => f.name).join(', ')}.</p>}
           <h2 className="section-heading">Everyone in town</h2>
