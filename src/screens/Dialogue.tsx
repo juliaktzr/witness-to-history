@@ -33,9 +33,16 @@ export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Prop
       title={figure.name}
       step="people"
       actions={
-        <button type="button" className="btn" onClick={onLeave}>
-          End conversation
-        </button>
+        // When the figure has nothing more to say, make the way out the obvious next step.
+        node.choices.length === 0 ? (
+          <button type="button" className="btn btn-primary" onClick={onLeave}>
+            Back to town
+          </button>
+        ) : (
+          <button type="button" className="btn" onClick={onLeave}>
+            End conversation
+          </button>
+        )
       }
     >
       <div className="speech" key={nodeId}>
@@ -61,7 +68,7 @@ export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Prop
           </ul>
         </>
       ) : (
-        <p className="muted">That is all {figure.name} has to say for now.</p>
+        <p className="muted">That is all {figure.name} has to say for now. Head back to town to meet someone else.</p>
       )}
     </Frame>
   )

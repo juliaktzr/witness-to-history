@@ -1,5 +1,6 @@
 import type React from 'react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ConfirmDialog } from '../components/ConfirmDialog'
 import { ContentImage } from '../components/ContentImage'
 import { ContentText } from '../components/ContentText'
 import { Frame } from '../components/Frame'
@@ -45,6 +46,12 @@ export function FigureHub({
   /** Figure to open once the character finishes walking. */
   const pending = useRef<{ figureId: string; placeId: string } | null>(null)
   const allVisited = scenario.figures.every((f) => visited.includes(f.id))
+  const notMet = scenario.figures.filter((f) => !visited.includes(f.id))
+  const [confirmSkip, setConfirmSkip] = useState(false)
+  // Name the real next step: scenarios with letters go to the Write step first.
+  const nextLabel = scenario.letters ? 'Next: make your case' : 'Go to the town decision'
+  const listNames = (names: string[]) =>
+    names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
   const map = scenario.map && scenario.map.places.length > 0 ? scenario.map : undefined
 
   useEffect(() => {
@@ -81,11 +88,34 @@ export function FigureHub({
       title="Who do you want to talk to?"
       step="people"
       actions={
-        <button type="button" className={`btn ${allVisited ? 'btn-primary' : ''}`} onClick={onDecide}>
-          {allVisited ? 'Go to the town decision' : 'Skip to the decision'}
-        </button>
+        // Nothing to skip to until the student has met at least one person.
+        visited.length === 0 ? undefined : allVisited ? (
+          <button type="button" className="btn btn-primary" onClick={onDecide}>
+            {nextLabel}
+          </button>
+        ) : (
+          <button type="button" className="btn" onClick={() => setConfirmSkip(true)}>
+            Move on without meeting everyone
+          </button>
+        )
       }
     >
+      <ConfirmDialog
+        open={confirmSkip}
+        title="Move on without meeting everyone?"
+        confirmLabel="Move on"
+        cancelLabel="Keep talking"
+        onConfirm={() => {
+          setConfirmSkip(false)
+          onDecide()
+        }}
+        onCancel={() => setConfirmSkip(false)}
+      >
+        <p>
+          You haven't heard from {listNames(notMet.map((f) => f.name))} yet. What they know could change your mind. You can still come back to
+          the people from the steps at the top.
+        </p>
+      </ConfirmDialog>
       <p className="lead">Talk to each person to learn what they know and what worries them.</p>
       <p className={`quest-progress ${celebrate ? 'is-celebrating' : ''}`} aria-live="polite">
         <span className={`quest-progress-bar ${celebrate ? 'btn-pop' : ''}`} aria-hidden="true">
