@@ -6518,3 +6518,81 @@ details.assignment-card[open] > summary {
   border-color: #2f2215;
   box-shadow: none;
 }
+
+/* ---------- Title key art (redesign) ----------
+   Two real period prints fade in from the edges behind the logo: a 1774
+   colonial print on the left and the 1891 Homestead Works engraving on the
+   right, toned to the same sepia and darkened so the text stays readable. */
+
+.title-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-art-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 46%;
+  background-size: cover;
+  filter: grayscale(1) sepia(0.55) contrast(1.05) brightness(0.62);
+  opacity: 0.55;
+}
+
+.title-art-left {
+  left: 0;
+  background-image: url('/images/rev_1775_boycott/a-political-lesson-1774.jpg');
+  background-position: center 30%;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+}
+
+.title-art-right {
+  right: 0;
+  background-image: url('/images/gilded_1892_homestead/homestead-works-1891.jpg');
+  background-position: 30% center;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+}
+
+/* A soft dark pool behind the logo and ledger so text always reads. */
+.title-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 60% at 50% 45%, rgba(18, 12, 6, 0.85), rgba(18, 12, 6, 0.2) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title-art-panel {
+    animation: title-art-in 1.4s ease-out both;
+  }
+
+  .title-art-right {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes title-art-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 40rem) {
+  .title-art-panel {
+    width: 70%;
+    opacity: 0.35;
+  }
+}
+
+:root[data-theme='light'] .title-art-panel {
+  filter: grayscale(1) sepia(0.45) contrast(0.95) brightness(1.05);
+  opacity: 0.35;
+}
+
+:root[data-theme='light'] .title-art::after {
+  background: radial-gradient(ellipse 42% 60% at 50% 45%, rgba(246, 237, 216, 0.9), rgba(246, 237, 216, 0.3) 70%, transparent);
+}
