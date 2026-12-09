@@ -6327,3 +6327,77 @@ details.assignment-card[open] > summary {
     }
   }
 }
+
+@media screen {
+  /* One shape for action rows on every screen: same gap, same button height. */
+  .frame-actions {
+    gap: var(--space-3);
+  }
+
+  .frame .btn:not(.btn-small),
+  dialog .btn:not(.btn-small) {
+    min-height: var(--btn-min-h);
+  }
+
+  .btn,
+  .link-button,
+  .form-card,
+  .evidence-item,
+  .sticker,
+  .rail-btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* People hub: the long "Talk to Mr. Whitcomb" wrapped to two lines and made its
+     button taller than its neighbours. Slightly tighter type keeps all three level. */
+  .frame .figure-card .btn {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+}
+
+/* Less motion: hover and press feedback stays as colour and border only, no lifts or tilts. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:active,
+  .frame .btn:hover,
+  .frame .btn:active,
+  .frame .card:hover,
+  .card:hover,
+  .form-card:hover,
+  .sticker:hover,
+  .btn-choice:hover,
+  .frame .btn-choice:hover {
+    transform: none !important;
+  }
+}
+
+@media screen {
+  /* Era select: the "Travel to" buttons sit on one line even when one summary is shorter. */
+  .era-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .era-card .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .era-card .card-body > .btn {
+    margin-top: auto;
+  }
+
+  .era-card .card-body > :nth-last-child(2) {
+    margin-bottom: var(--space-4);
+  }
+
+  /* "Based on" links: a long source title wrapped onto centred lines because buttons
+     centre their text by default. Keep the list reading left to right like the label. */
+  .sources .link-button {
+    text-align: left;
+  }
+}
