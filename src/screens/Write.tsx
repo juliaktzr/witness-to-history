@@ -10,7 +10,11 @@ import type { LettersContent, Scenario } from '../content/types'
 import { reasonHint, starterUsed } from '../engine/hints'
 import { evidenceGroups } from '../engine/evidence'
 import { getReply, writingOf } from '../engine/letterReply'
+import { FillButton } from '../demo/FillButton'
+import { demoMode } from '../demo/demoMode'
+import { demoFill } from '../demo/fillText'
 import {
+  DEFAULT_SIGNOFF,
   MAX_CHARS,
   MAX_EVIDENCE,
   countedWords,
@@ -382,6 +386,30 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
       'I ask you to…',
     ]
     const noticeStarters = ['Because…', 'Ask yourself…', `${talkedTo} says…`]
+    // Demo mode (?demo): prewritten text for this assignment. When revising, the body
+    // (or a notice's last reason) gets one added line instead of being replaced.
+    const fill = demoFill(scenario.id, assignment)
+    const withRevise = (v: string) => (v.includes(fill.revise) ? v : `${v.trimEnd()}${v.trim() ? ' ' : ''}${fill.revise}`)
+    const fillBody = () => update({ body: revising ? withRevise(draft.body) : fill.body })
+    const fillReason = (i: number) => {
+      const reasons = [...draft.reasons] as LetterDraft['reasons']
+      reasons[i] = revising && i === 2 ? withRevise(reasons[i]) : revising ? reasons[i] || fill.reasons[i] : fill.reasons[i]
+      update({ reasons })
+    }
+    const fillAll = () =>
+      draft.form === 'notice'
+        ? update({
+            headline: revising ? draft.headline || fill.headline : fill.headline,
+            slogan: revising ? draft.slogan || fill.slogan : fill.slogan,
+            reasons: revising
+              ? ([draft.reasons[0] || fill.reasons[0], draft.reasons[1] || fill.reasons[1], withRevise(draft.reasons[2])] as LetterDraft['reasons'])
+              : fill.reasons,
+          })
+        : update({
+            greeting: draft.greeting || greetingFor(assignment.to),
+            body: revising ? withRevise(draft.body) : fill.body,
+            signoff: draft.signoff || DEFAULT_SIGNOFF,
+          })
     return (
       <Frame
         kicker="Before the meeting"
@@ -412,15 +440,23 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
           </details>
         )}
 
+        {demoMode && (
+          <div className="demo-fill-all">
+            <FillButton onFill={fillAll} what={`the whole ${formWord}`} label={revising ? 'Fill in a revision' : 'Fill in everything'} />
+          </div>
+        )}
+
         {draft.form === 'letter' ? (
           <div className="compose">
             <label className="field-label" htmlFor="letter-greeting">
               Greeting
             </label>
+            <FillButton onFill={() => update({ greeting: greetingFor(assignment.to) })} what="the greeting" />
             <input id="letter-greeting" type="text" value={draft.greeting} onChange={(e) => update({ greeting: e.target.value })} />
             <label className="field-label" htmlFor="letter-body">
               Your letter
             </label>
+            <FillButton onFill={fillBody} what={revising ? 'a revision line' : 'the letter'} label={revising ? 'Add a revision' : 'Fill in'} />
             <div className="starters" role="group" aria-label="Sentence starters">
               {letterStarters.map((s) => (
                 <button
@@ -447,6 +483,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
             <label className="field-label" htmlFor="letter-signoff">
               Sign-off
             </label>
+            <FillButton onFill={() => update({ signoff: DEFAULT_SIGNOFF })} what="the sign-off" />
             <input id="letter-signoff" type="text" value={draft.signoff} onChange={(e) => update({ signoff: e.target.value })} />
             {playerName && <p className="signoff-name">{playerName}</p>}
           </div>
@@ -455,6 +492,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
             <label className="field-label" htmlFor="notice-headline">
               Headline
             </label>
+            <FillButton onFill={() => update({ headline: fill.headline })} what="the headline" />
             <input
               id="notice-headline"
               type="text"
@@ -466,6 +504,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
             <label className="field-label" htmlFor="notice-slogan">
               Slogan
             </label>
+            <FillButton onFill={() => update({ slogan: fill.slogan })} what="the slogan" />
             <input
               id="notice-slogan"
               type="text"
@@ -478,6 +517,11 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
                 <label className="field-label" htmlFor={`notice-reason-${i}`}>
                   Reason {i + 1}
                 </label>
+                <FillButton
+                  onFill={() => fillReason(i)}
+                  what={`reason ${i + 1}`}
+                  label={revising && i === 2 ? 'Add a revision' : 'Fill in'}
+                />
                 <div className="starters" role="group" aria-label={`Sentence starters for reason ${i + 1}`}>
                   {noticeStarters.map((s) => {
                     const used = noticeStarters.some((x) => starterUsed(x, r))

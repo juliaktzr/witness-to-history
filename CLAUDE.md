@@ -68,6 +68,10 @@ Students understand that historical figures made decisions under real constraint
 - Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 14 seconds (the server stops waiting on Google at 12). The Carnegie assignment (Homestead #6) never calls the AI.
 - **Step recaps:** after each chapter (Briefing, People, Write, Decision, Outcome) a card asks "Add a recap to your journal?". It appends two or three top-point bullets to the journal's "My notes" page, which the student can edit or delete. Briefing, People and Outcome use `POST /api/react` with `{ kind: "recap" }`: the browser sends only content IDs (the dialogue nodes heard, the outcome), and the server summarizes the content files. Write and Decision recaps are built in the browser with no AI. Every recap has a pre-built version for when the AI is off, slow (9 s) or fails. Recaps have their own soft limit of 40 per hour per IP.
 
+## Demo mode (hidden)
+- Open the site with `?demo` (for example `https://witness-to-history.vercel.app/?demo`) to turn it on for that browser tab; `?demo=off` turns it off. Nothing links to it.
+- It only adds dashed "Fill in" buttons next to the writing fields (letter greeting, body, sign-off; notice headline, slogan, reasons; the revision; the History reflection answer), plus "Fill in everything" at the top of the Write form. Everything else plays normally. Text lives in `src/demo/fillText.ts`, one set per assignment.
+
 ## Working rules for AI coding sessions
 - Work in small, testable steps. Propose a plan before large changes.
 - Build the thinnest end to end slice first, then deepen.

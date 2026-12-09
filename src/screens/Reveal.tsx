@@ -1,4 +1,6 @@
 import { AssignmentCard } from '../components/AssignmentCard'
+import { FillButton } from '../demo/FillButton'
+import { demoReflection } from '../demo/fillText'
 import { ContentText } from '../components/ContentText'
 import { Frame } from '../components/Frame'
 import { LetterArtifact } from '../components/LetterArtifact'
@@ -95,6 +97,7 @@ export function Reveal({ scenario, outcomeId, visited, playerName, letter, answe
             <span className="kicker">{letters ? 'One last question' : `Question ${i + 1}`}</span>
             <ContentText value={q.prompt} label="reflection question" as="span" />
           </label>
+          <FillButton onFill={() => onChangeAnswer(q.id, demoReflection(scenario.id))} what="the answer" />
           <textarea
             id={`reflect-${q.id}`}
             rows={4}

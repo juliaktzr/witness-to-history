@@ -6865,3 +6865,30 @@ details.assignment-card[open] > summary {
     display: none;
   }
 }
+
+/* Demo mode (?demo): fill-in buttons next to writing fields. Hidden otherwise. */
+.demo-fill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.25rem 0 0.4rem;
+  padding: 0.2rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: inherit;
+  background: transparent;
+  border: 1.5px dashed currentColor;
+  border-radius: 999px;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.demo-fill:hover,
+.demo-fill:focus-visible {
+  opacity: 1;
+}
+.demo-fill-all {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}
