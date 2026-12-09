@@ -407,7 +407,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
         {revising && draft.replies[0] && (
           <details className="first-reply">
             <summary>What {from} said</summary>
-            <ReplyCard from={From} text={draft.replies[0].text} />
+            <ReplyCard from={from} text={draft.replies[0].text} />
           </details>
         )}
 
@@ -569,7 +569,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
               <p>{From} is reading…</p>
             </div>
           ) : (
-            <ReplyCard from={From} text={latest.text} />
+            <ReplyCard from={from} text={latest.text} />
           )}
         </div>
         {sealing && (
