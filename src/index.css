@@ -6739,3 +6739,24 @@ details.assignment-card[open] > summary {
     opacity: 1;
   }
 }
+
+/* Testing only: shown with ?test in the URL. */
+.test-skip {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 80;
+  padding: 0.4rem 0.8rem;
+  border: 1px dashed #8a6a34;
+  border-radius: 999px;
+  background: rgba(20, 14, 7, 0.85);
+  color: #e8d6ad;
+  font: 600 0.8rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.test-skip:hover,
+.test-skip:focus-visible {
+  opacity: 1;
+}
