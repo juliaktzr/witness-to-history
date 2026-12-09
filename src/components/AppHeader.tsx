@@ -1,4 +1,3 @@
-import { createPortal } from "react-dom";
 import type { AvatarPrefs } from "../engine/avatarPrefs";
 import { standing, type PlayerProfile } from "../engine/profile";
 import { Avatar } from "./Avatar";
@@ -68,9 +67,7 @@ export function AppHeader({
               <span aria-hidden="true">📖</span>
               <span className="game-menu-text">Journal</span>
             </button>
-            {/* Rendered into <body> so it can sit in the bottom corner of the
-                screen, clear of the page title and tracker. */}
-            {journalTip && createPortal(
+            {journalTip && (
               <div className="journal-tip" id="journal-tip" role="status">
                 {journalTip === "intro" ? (
                   <p>
@@ -86,8 +83,7 @@ export function AppHeader({
                 <button type="button" className="journal-tip-close" onClick={onDismissJournalTip}>
                   Got it
                 </button>
-              </div>,
-              document.body,
+              </div>
             )}
           </div>
         )}

@@ -50,7 +50,22 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
   const baseId = useId()
   const figures = scenario.figures
   const letters = scenario.letters
-  const pageIds = [GENERAL_NOTES, ...(letters ? [LETTER_PAGE] : []), ...figures.map((f) => f.id)]
+  // Unlocked only by talking to them in this play-through. Notes written
+  // earlier are kept and show again once the page unlocks.
+  const isUnlocked = (id: string) => talkLog.some((e) => e.kind === 'start' && e.figureId === id)
+  // The letter page unlocks once the student reaches the Write step.
+  const letterUnlocked = Boolean(letters && (onGoToWrite || letter?.assignmentId || letter?.sealed))
+  // Unlocked pages first, then locked ones. The letter sits at the very end
+  // while locked, and moves to the end of the unlocked pages once it opens.
+  const metIds = figures.filter((f) => isUnlocked(f.id)).map((f) => f.id)
+  const lockedIds = figures.filter((f) => !isUnlocked(f.id)).map((f) => f.id)
+  const pageIds = [
+    GENERAL_NOTES,
+    ...metIds,
+    ...(letters && letterUnlocked ? [LETTER_PAGE] : []),
+    ...lockedIds,
+    ...(letters && !letterUnlocked ? [LETTER_PAGE] : []),
+  ]
   const letterTitle = letter?.form === 'notice' ? 'My public notice' : 'My letter'
   const [current, setCurrent] = useState<string>(figureId ?? GENERAL_NOTES)
 
@@ -63,10 +78,6 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
     }
     if (!open && d.open) d.close()
   }, [open, figureId])
-
-  // Unlocked only by talking to them in this play-through. Notes written
-  // earlier are kept and show again once the page unlocks.
-  const isUnlocked = (id: string) => talkLog.some((e) => e.kind === 'start' && e.figureId === id)
 
   function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
     const i = pageIds.indexOf(current)
@@ -107,7 +118,13 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
   }
 
   let page
-  if (pageId === LETTER_PAGE && letters) {
+  if (pageId === LETTER_PAGE && letters && !letterUnlocked) {
+    page = (
+      <p className="journal-locked">
+        <span aria-hidden="true">🔒</span> Locked. After you talk to people, the town will ask you to write something. It will be saved here.
+      </p>
+    )
+  } else if (pageId === LETTER_PAGE && letters) {
     const assignment = letters.assignments.find((a) => a.id === letter?.assignmentId)
     if (letter?.sealed && assignment && letter.form) {
       page = (
@@ -201,7 +218,7 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
             {pageIds.map((id, i) => {
               const f = figures.find((x) => x.id === id)
               const selected = id === pageId
-              const locked = !!f && !isUnlocked(id)
+              const locked = (!!f && !isUnlocked(id)) || (id === LETTER_PAGE && !letterUnlocked)
               return (
                 <button
                   key={id}
@@ -218,7 +235,7 @@ export function JournalDialog({ open, scenario, figureId, talkLog, notes, onChan
                   onClick={() => setCurrent(id)}
                 >
                   {id === LETTER_PAGE ? (
-                    <span className="journal-tab-icon" aria-hidden="true">{letter?.form === 'notice' ? '📜' : '✉️'}</span>
+                    <span className="journal-tab-icon" aria-hidden="true">{locked ? '🔒' : letter?.form === 'notice' ? '📜' : '✉️'}</span>
                   ) : f ? (
                     locked ? (
                       <span className="journal-tab-icon" aria-hidden="true">🔒</span>
