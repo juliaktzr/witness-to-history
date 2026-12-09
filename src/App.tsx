@@ -57,6 +57,9 @@ type Stage = 'title' | 'character' | 'game'
 export default function App() {
   const scenarios = useMemo(loadScenarios, [])
   const [state, dispatch] = useReducer(reducer, initialState)
+  // Testing shortcut: add ?test to the URL to get a small "Skip to the vote"
+  // button. Students never see it without that.
+  const testMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('test')
   const { scenario, screen } = state
   const readAloud = useReadAloud()
   const lightMode = useTheme()
@@ -499,6 +502,11 @@ export default function App() {
           onClose={() => setTeacherOpen(false)}
         />
         <SourcePanel sourceId={openSourceId} source={openSource} onClose={() => setOpenSourceId(null)} />
+        {testMode && state.scenario && ['briefing', 'hub', 'dialogue', 'write'].includes(state.screen.kind) && (
+          <button type="button" className="test-skip" onClick={() => dispatch({ type: 'test-skip-to-decision' })}>
+            Test: skip to the vote
+          </button>
+        )}
         </GlossaryContext.Provider>
       </JourneyContext.Provider>
     </SourceViewerContext.Provider>

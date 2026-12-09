@@ -87,6 +87,8 @@ export type Action =
   | { type: 'quit' }
   | { type: 'clear-celebration' }
   | { type: 'go-to-step'; step: JourneyStep }
+  /** Testing only (?test in the URL): jump straight to the vote. */
+  | { type: 'test-skip-to-decision' }
 
 export const initialState: GameState = {
   scenario: null,
@@ -236,6 +238,9 @@ function step(state: GameState, action: Action): GameState {
 
     case 'clear-celebration':
       return { ...state, justCompletedAll: false }
+
+    case 'test-skip-to-decision':
+      return scenario ? { ...state, screen: { kind: 'decision' } } : state
 
     case 'go-to-step': {
       const target = screenForStep(state, action.step)
