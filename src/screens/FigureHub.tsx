@@ -5,7 +5,6 @@ import { ContentImage } from '../components/ContentImage'
 import { ContentText } from '../components/ContentText'
 import { Frame } from '../components/Frame'
 import { TownMap } from '../components/TownMap'
-import { isPlaceholder } from '../content/types'
 import type { Scenario } from '../content/types'
 import type { AvatarPrefs } from '../engine/avatarPrefs'
 
@@ -24,13 +23,6 @@ interface Props {
 
 /** A handful of little bursting dots, purely decorative, honoring reduced-motion via CSS. */
 const CONFETTI_DOTS = [0, 1, 2, 3, 4, 5]
-
-/** "Meeting house" -> "the meeting house"; "Mr. Hale's shop" stays as written. */
-function placePhrase(label: string): string {
-  const words = label.trim().split(/\s+/)
-  const properNoun = words.slice(1).some((w) => /^[A-Z]/.test(w)) || /^[A-Z][a-z]*\./.test(words[0])
-  return properNoun ? label : `the ${label.charAt(0).toLowerCase()}${label.slice(1)}`
-}
 
 export function FigureHub({
   scenario,
@@ -59,7 +51,6 @@ export function FigureHub({
     const t = setTimeout(onCelebrationDone, 900)
     return () => clearTimeout(t)
   }, [celebrate, onCelebrationDone])
-  const here = map?.places.find((p) => p.id === (avatarPlace ?? map.here))
   const unplaced = map ? scenario.figures.filter((f) => !f.place || !map.places.some((p) => p.id === f.place)) : scenario.figures
 
   // If the figure has a spot on the map and the student is not already there,
@@ -129,11 +120,6 @@ export function FigureHub({
       </p>
       {map && (
         <>
-          {here && (
-            <p className="muted">
-              You are at {isPlaceholder(here.label) ? 'a place with no name yet' : placePhrase(here.label)}. Pick a person and your character will walk over.
-            </p>
-          )}
           <TownMap
             map={map}
             figures={scenario.figures}

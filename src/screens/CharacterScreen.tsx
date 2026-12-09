@@ -79,7 +79,6 @@ export function CharacterScreen({ profile, avatarPrefs, scenarios, onChangePrefs
         <h1 id="dash-title" ref={headingRef} tabIndex={-1} className="dash-title">
           Make your character
         </h1>
-        <p className="dash-sub">This is who walks through history with you. It does not change the story.</p>
 
         <div className="stage-spot">
           {sticker.id !== 'stand' && (

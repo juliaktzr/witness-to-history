@@ -115,12 +115,15 @@ export function TitleScreen({ profile, avatarPrefs, onCreate, onContinue, onRese
                 placeholder="A nickname"
                 value={name}
                 aria-invalid={touched && !trimmed}
-                aria-describedby="traveler-name-hint"
+                aria-describedby={touched && !trimmed ? 'traveler-name-hint' : undefined}
                 onChange={(e) => setName(e.target.value)}
               />
-              <p id="traveler-name-hint" className="ledger-hint">
-                {touched && !trimmed ? 'Write a name to begin.' : "Enter your character's name."}
-              </p>
+              {/* Only shown if they try to start without a name. */}
+              {touched && !trimmed && (
+                <p id="traveler-name-hint" className="ledger-hint">
+                  Write a name to begin.
+                </p>
+              )}
               <button type="submit" className="btn btn-game">
                 Create your character
               </button>
