@@ -1,3 +1,4 @@
+import { capitalize, replyName } from '../content/letters'
 import type { LetterAssignment, Scenario } from '../content/types'
 import type { LetterDraft, LetterReply } from './letters'
 
@@ -88,5 +89,20 @@ export async function getReply(scenario: Scenario, assignment: LetterAssignment,
   const text = assignment.aiReply ? await askServer(buildRequest(scenario, draft)) : null
   const left = MIN_WAIT_MS - (Date.now() - started)
   if (left > 0) await wait(left)
-  return text ? { text, fallback: false } : { text: assignment.fallback, fallback: true }
+  if (text) return { text, fallback: false }
+  // On a revision, repeating the first reply word for word would look broken,
+  // so the fallback for round 2 is a short, general reaction instead.
+  const round = draft.replies.length === 0 ? 1 : 2
+  if (round === 2 && draft.replies[0]?.text === assignment.fallback) {
+    return { text: revisionFallback(scenario, assignment), fallback: true }
+  }
+  return { text: assignment.fallback, fallback: true }
+}
+
+/** A neutral second reply for when the AI cannot answer a revision. */
+function revisionFallback(scenario: Scenario, assignment: LetterAssignment): string {
+  const name = capitalize(replyName(scenario, assignment))
+  // Carnegie never replies; keep his assignment's line as is.
+  if (!assignment.aiReply) return assignment.fallback
+  return `${name} reads it through a second time, more slowly. "You have thought harder about this since the first time. I am not sure you are right, but I will keep your words in mind."`
 }
