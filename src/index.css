@@ -6739,3 +6739,105 @@ details.assignment-card[open] > summary {
     opacity: 1;
   }
 }
+
+/* ---------- Step recap card (bottom of the screen after each chapter) ---------- */
+
+.recap-card {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--gold, var(--accent)) 55%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--night-2) 94%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  color: var(--vellum);
+  font-family: system-ui, sans-serif;
+  animation: recap-in 220ms ease-out;
+}
+
+@keyframes recap-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.recap-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold, var(--accent));
+}
+
+.recap-text {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.recap-writing {
+  color: var(--vellum-muted, var(--vellum));
+}
+
+.recap-list {
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.recap-list li + li {
+  margin-top: 0.3rem;
+}
+
+.recap-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.recap-actions .btn-small {
+  min-height: 44px;
+}
+
+/* Room under the page so the card never hides the last buttons. */
+.recap-spacer {
+  height: 12rem;
+}
+
+@media (max-width: 36rem) {
+  .recap-card {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recap-card {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .recap-card {
+    background: var(--night-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media print {
+  .recap-card,
+  .recap-spacer {
+    display: none;
+  }
+}

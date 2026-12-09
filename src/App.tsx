@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { AboutDialog } from './components/AboutDialog'
 import { AppHeader, FloatingMenu } from './components/AppHeader'
 import { AvatarPicker } from './components/AvatarPicker'
@@ -8,12 +8,14 @@ import { GlossaryContext } from './components/GlossaryContext'
 import { GlossaryDialog } from './components/GlossaryDialog'
 import { JournalDialog } from './components/JournalDialog'
 import { JourneyContext } from './components/JourneyContext'
+import { RecapPrompt } from './components/RecapPrompt'
 import { SourcePanel } from './components/SourcePanel'
 import { SourceViewerContext } from './components/SourceViewerContext'
 import { TeacherDialog } from './components/TeacherDialog'
 import { WarningBanner } from './components/WarningBanner'
 import { useTheme } from './engine/theme'
-import { clearAllNotes, loadNotes, saveNotes, type Notes } from './engine/notes'
+import { GENERAL_NOTES, clearAllNotes, loadNotes, saveNotes, type Notes } from './engine/notes'
+import { appendRecap, makeRecap, type RecapStep } from './engine/recap'
 import {
   clearAllLetters,
   loadAnswers,
@@ -69,6 +71,8 @@ export default function App() {
   const [journalFigure, setJournalFigure] = useState<string | null>(null)
   const [notes, setNotes] = useState<Notes>({})
   const [teacherOpen, setTeacherOpen] = useState(false)
+  // The chapter just finished, while its "add a recap to your journal?" card is showing.
+  const [recapStep, setRecapStep] = useState<RecapStep | null>(null)
   // The Town Meeting piece and the History look-back answers, saved per scenario like the notes.
   const [letter, setLetter] = useState<LetterDraft | null>(null)
   const [answers, setAnswers] = useState<Answers>({})
@@ -108,6 +112,7 @@ export default function App() {
     setLetter(null)
     setAnswers({})
     setTeacherOpen(false)
+    setRecapStep(null)
     dispatch({ type: 'quit' })
     setStage('title')
   }
@@ -195,6 +200,32 @@ export default function App() {
     setLetter(scenario?.letters ? loadLetter(scenario.id) : null)
     setAnswers(scenario ? loadAnswers(scenario.id) : {})
   }, [scenario])
+
+  // Each time the student reaches a new chapter for the first time, offer a recap of the one they just finished.
+  // The tracker only opens chapters already reached, so a new chapter is always entered from the furthest one.
+  const lastFurthest = useRef({ scenarioId: scenarioId ?? null, furthest: state.furthest })
+  useEffect(() => {
+    const prev = lastFurthest.current
+    lastFurthest.current = { scenarioId: scenarioId ?? null, furthest: state.furthest }
+    if (prev.scenarioId !== (scenarioId ?? null) || state.furthest <= prev.furthest || prev.furthest < 0) {
+      if (state.furthest < prev.furthest || prev.scenarioId !== (scenarioId ?? null)) setRecapStep(null)
+      return
+    }
+    const left = JOURNEY[prev.furthest]
+    setRecapStep(left === 'history' ? null : left)
+  }, [scenarioId, state.furthest])
+
+  async function addRecap(step: RecapStep): Promise<string[]> {
+    if (!scenario) return []
+    const id = scenario.id
+    const bullets = await makeRecap(step, scenario, state, letter)
+    setNotes((prev) => {
+      const next = { ...prev, [GENERAL_NOTES]: appendRecap(prev[GENERAL_NOTES] ?? '', step, bullets) }
+      saveNotes(id, next)
+      return next
+    })
+    return bullets
+  }
 
   const warnings = scenario
     ? scenarios.find((s) => s.scenario?.id === scenario.id)?.validation.warnings ?? []
@@ -412,6 +443,21 @@ export default function App() {
         <AvatarPicker open={avatarPickerOpen} prefs={avatarPrefs} onChange={handleAvatarChange} onClose={() => setAvatarPickerOpen(false)} />
         <WarningBanner warnings={warnings} />
         {body}
+        {stage === 'game' && scenario && recapStep && (
+          <>
+            <div className="recap-spacer" aria-hidden="true" />
+            <RecapPrompt
+              key={recapStep}
+              step={recapStep}
+              onAdd={() => addRecap(recapStep)}
+              onOpenJournal={() => {
+                setRecapStep(null)
+                openJournal()
+              }}
+              onClose={() => setRecapStep(null)}
+            />
+          </>
+        )}
         {stage === 'game' && (
           <footer className="game-footer">
             <button type="button" className="link-button" onClick={() => setAboutOpen(true)}>
