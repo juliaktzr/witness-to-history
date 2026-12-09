@@ -113,7 +113,7 @@ export function Reveal({ scenario, outcomeId, visited, playerName, letter, answe
           </p>
           <h1 className="gazette-title">{scenario.title}</h1>
           <p className="gazette-byline">
-            As witnessed and set down by {playerName || 'A Traveler'}, of {scenario.location}
+            As witnessed and set down by {playerName || 'A Traveler'}, of {scenario.location.replace(/^A /, 'a ')}
           </p>
         </header>
 
