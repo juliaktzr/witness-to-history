@@ -5964,24 +5964,6 @@ details.assignment-card[open] > summary {
   color: var(--hi, var(--accent));
 }
 
-.reply-tag {
-  padding: 0.25rem 0.7rem;
-  border: 1px solid #b8a382;
-  border-radius: 999px;
-  background: #f6ead0;
-  color: #5a3d14;
-  font-family: system-ui, sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.reply-tag-note {
-  margin: 0.6rem 0 0;
-  font-size: 0.95rem;
-  color: var(--text-muted, var(--muted));
-}
-
 .reply-text {
   margin: 0.8rem 0 0;
   padding: 0;
