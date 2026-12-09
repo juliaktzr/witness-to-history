@@ -66,6 +66,7 @@ Students understand that historical figures made decisions under real constraint
   - `AI_ENABLED`: must be `true` for any Gemini call
 - **Off switch:** set `AI_ENABLED` to `false` (or remove it) and redeploy. Env var changes only apply to new deployments. With it off, students always get the pre-written reply for their assignment.
 - Students never see an error. The browser shows the pre-written reply whenever the AI is off, fails, is blocked, or takes longer than 14 seconds (the server stops waiting on Google at 12). The Carnegie assignment (Homestead #6) never calls the AI.
+- **Step recaps:** after each chapter (Briefing, People, Write, Decision, Outcome) a card asks "Add a recap to your journal?". It appends two or three top-point bullets to the journal's "My notes" page, which the student can edit or delete. Briefing, People and Outcome use `POST /api/react` with `{ kind: "recap" }`: the browser sends only content IDs (the dialogue nodes heard, the outcome), and the server summarizes the content files. Write and Decision recaps are built in the browser with no AI. Every recap has a pre-built version for when the AI is off, slow (9 s) or fails. Recaps have their own soft limit of 40 per hour per IP.
 
 ## Working rules for AI coding sessions
 - Work in small, testable steps. Propose a plan before large changes.

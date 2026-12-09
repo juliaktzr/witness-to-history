@@ -69,7 +69,7 @@ export function AboutDialog({ open, scenario, onClose }: Props) {
             <dd>
               Your name, character, and progress are saved only on this device. When you send a letter or notice to a
               character, only its words and the lines you quoted are sent to an AI to write the imagined reply. Your name
-              is never sent, and nothing is stored.
+              is never sent, and nothing is stored. Journal recaps are written only from the game's own text, never from what you wrote.
             </dd>
           </dl>
           <div className="frame-actions">
