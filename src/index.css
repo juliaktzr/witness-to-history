@@ -6248,3 +6248,511 @@ details.assignment-card[open] > summary {
     font-size: 0.8rem;
   }
 }
+
+/* ==========================================================================
+   Demo polish layer (Dec 2026). Shared tokens plus small fixes. Last in the
+   file so it wins the cascade. Screen only, so the printed summary is untouched.
+   ========================================================================== */
+
+:root {
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /* Shadows */
+  --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.35);
+  /* Sizes */
+  --tap: 44px;
+  --btn-min-h: 3rem;
+  /* Motion */
+  --dur-fast: 140ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media screen {
+  /* Phone: the pose row scrolls inside itself instead of widening the page.
+     A fieldset is min-content wide by default, which pushed the page sideways. */
+  .sticker-row {
+    min-inline-size: 0;
+    min-width: 0;
+  }
+
+  /* Phone: the six-step journey tracker fit with 10px to spare too few. */
+  @media (max-width: 36rem) {
+    .journey {
+      gap: 2px;
+      padding: var(--space-1);
+    }
+
+    .journey-step.is-current {
+      padding-left: 0.15rem;
+      padding-right: 0.5rem;
+    }
+
+    .journey-step:not(.is-current) {
+      padding-left: 0.05rem;
+      padding-right: 0.05rem;
+    }
+
+    .journey-step.is-current {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+}
+
+@media screen {
+  /* The seal flying off the assignment envelope no longer nudges the page sideways on phones. */
+  .assignment-reveal {
+    overflow-x: clip;
+  }
+
+  /* Very narrow phones: the header title was squeezed to three lines and ran under the
+     player chip. Hide it visually there (still read by screen readers); the buttons stay. */
+  @media (max-width: 26rem) {
+    .app-header-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .app-header-actions {
+      margin-left: auto;
+    }
+  }
+}
+
+@media screen {
+  /* One shape for action rows on every screen: same gap, same button height. */
+  .frame-actions {
+    gap: var(--space-3);
+  }
+
+  .frame .btn:not(.btn-small),
+  dialog .btn:not(.btn-small) {
+    min-height: var(--btn-min-h);
+  }
+
+  .btn,
+  .link-button,
+  .form-card,
+  .evidence-item,
+  .sticker,
+  .rail-btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* People hub: the long "Talk to Mr. Whitcomb" wrapped to two lines and made its
+     button taller than its neighbours. Slightly tighter type keeps all three level. */
+  .frame .figure-card .btn {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+}
+
+/* Less motion: hover and press feedback stays as colour and border only, no lifts or tilts. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:active,
+  .frame .btn:hover,
+  .frame .btn:active,
+  .frame .card:hover,
+  .card:hover,
+  .form-card:hover,
+  .sticker:hover,
+  .btn-choice:hover,
+  .frame .btn-choice:hover {
+    transform: none !important;
+  }
+}
+
+@media screen {
+  /* Era select: the "Travel to" buttons sit on one line even when one summary is shorter. */
+  .era-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .era-card .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .era-card .card-body > .btn {
+    margin-top: auto;
+  }
+
+  .era-card .card-body > :nth-last-child(2) {
+    margin-bottom: var(--space-4);
+  }
+
+  /* "Based on" links: a long source title wrapped onto centred lines because buttons
+     centre their text by default. Keep the list reading left to right like the label. */
+  .sources .link-button {
+    text-align: left;
+  }
+}
+
+@media screen and (min-width: 56rem) {
+  /* Briefing (wide page): the journey tracker and title use the same centred column as
+     every other screen, so they no longer jump sideways moving from Briefing to People. */
+  .frame.frame-wide > nav,
+  .frame.frame-wide > .frame-header {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .frame.frame-wide > .frame-header {
+    margin-bottom: var(--space-5);
+  }
+}
+
+@media screen and (max-width: 30rem) {
+  /* Phone journal: the five page tabs stacked one per line and pushed the notes box
+     below the fold. Slightly tighter tabs fit two per row and keep a 44px tap height. */
+  .journal-tabs {
+    gap: var(--space-1) 0.3rem;
+  }
+
+  .journal-tab {
+    gap: 0.3rem;
+    min-height: var(--tap);
+    padding-right: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .journal-tab-portrait {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+/* ---------- Engraved town map (redesign) ---------- */
+
+.town-map {
+  border: 3px solid #2f2215;
+  outline: 1px solid rgba(201, 162, 90, 0.7);
+  outline-offset: 3px;
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+}
+
+.town-map::after {
+  opacity: 0.35;
+}
+
+/* Place names lettered onto the map, not stuck-on tags. */
+.town-map .place-label {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #2f2215;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0 0.2rem;
+  text-shadow:
+    0 0 2px #f1e4c6,
+    0 0 4px #f1e4c6,
+    0 0 6px #f1e4c6,
+    0 0 8px #f1e4c6;
+}
+
+.town-map .place-here {
+  font-style: normal;
+  font-family: var(--display-sc);
+  color: #7a2e0e;
+}
+
+.map-cartouche {
+  position: absolute;
+  left: 0.9rem;
+  top: 0.8rem;
+  max-width: 46%;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--display-sc);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  color: #2f2215;
+  background: rgba(244, 234, 210, 0.92);
+  border: 1px solid #2f2215;
+  box-shadow: inset 0 0 0 2px rgba(244, 234, 210, 0.92), inset 0 0 0 3px #2f2215;
+  pointer-events: none;
+}
+
+@media (max-width: 30rem) {
+  .town-map .place-label {
+    font-size: 0.72rem;
+  }
+
+  .map-cartouche {
+    display: none;
+  }
+}
+
+/* On the engraved map the character wears the same ink and wash as the art,
+   and the floating marker is a brass diamond instead of a bright green one. */
+.town-map .avatar-token .avatar-svg {
+  filter: sepia(0.35) saturate(0.85) drop-shadow(0 0 0.6px #2f2215) drop-shadow(0 0 0.6px #2f2215);
+}
+
+.town-map .avatar-token::before {
+  background: linear-gradient(135deg, #f1d68f, #b8862c);
+  border-color: #2f2215;
+  box-shadow: none;
+}
+
+/* ---------- Title key art (redesign) ----------
+   Two real period prints fade in from the edges behind the logo: a 1774
+   colonial print on the left and the 1891 Homestead Works engraving on the
+   right, toned to the same sepia and darkened so the text stays readable. */
+
+.title-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-art-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 46%;
+  background-size: cover;
+  filter: grayscale(1) sepia(0.55) contrast(1.05) brightness(0.62);
+  opacity: 0.55;
+}
+
+.title-art-left {
+  left: 0;
+  background-image: url('/images/rev_1775_boycott/a-political-lesson-1774.jpg');
+  background-position: center 30%;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 35%, transparent 100%);
+}
+
+.title-art-right {
+  right: 0;
+  background-image: url('/images/gilded_1892_homestead/homestead-works-1891.jpg');
+  background-position: 30% center;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+}
+
+/* A soft dark pool behind the logo and ledger so text always reads. */
+.title-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 60% at 50% 45%, rgba(18, 12, 6, 0.85), rgba(18, 12, 6, 0.2) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title-art-panel {
+    animation: title-art-in 1.4s ease-out both;
+  }
+
+  .title-art-right {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes title-art-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 40rem) {
+  .title-art-panel {
+    width: 70%;
+    opacity: 0.35;
+  }
+}
+
+:root[data-theme='light'] .title-art-panel {
+  filter: grayscale(1) sepia(0.45) contrast(0.95) brightness(1.05);
+  opacity: 0.35;
+}
+
+:root[data-theme='light'] .title-art::after {
+  background: radial-gradient(ellipse 42% 60% at 50% 45%, rgba(246, 237, 216, 0.9), rgba(246, 237, 216, 0.3) 70%, transparent);
+}
+
+/* ---------- Source lists (redesign) ----------
+   "Based on" is now a short label over a tidy list, one source per line,
+   with the catalog titles shortened. No stray commas at line starts. */
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.7rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(122, 46, 14, 0.18);
+}
+
+.sources-label {
+  font-family: var(--display-sc);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources-list li {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+
+.sources .link-button {
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+/* ---------- Journal tips (redesign) ----------
+   The first-time tips used to hang down from the header and cover the page
+   title and tracker. On laptops they now sit in the bottom-left corner like a
+   toast, away from the Next button on the right. */
+
+.journal-tip {
+  position: fixed;
+  top: auto;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: auto;
+  width: min(20rem, calc(100vw - 2rem));
+  border-color: #2f2215;
+  background: #f6ecd4;
+  box-shadow:
+    inset 0 0 0 3px #f6ecd4,
+    inset 0 0 0 4px rgba(47, 34, 21, 0.45),
+    0 16px 36px -10px rgba(0, 0, 0, 0.65);
+}
+
+.journal-tip::before {
+  display: none;
+}
+
+/* Phones: a bottom sheet across the screen. While it is open the page gets
+   extra room at the bottom, so the Next button can still scroll above it. */
+@media (max-width: 36rem) {
+  .journal-tip {
+    top: auto;
+    bottom: 0.9rem;
+    left: 0.9rem;
+    right: 0.9rem;
+    width: auto;
+  }
+
+  body:has(.journal-tip) {
+    padding-bottom: 11rem;
+  }
+}
+
+/* ---------- Dialogue feel (redesign) ----------
+   Each new line is "written in": the speech card settles in and the words
+   are revealed left to right like ink, the portrait gives a small nod, and
+   the reply choices follow. All of it is skipped under reduced motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .speech .speech-bubble {
+    animation: speech-settle 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .speech .speech-bubble .lead {
+    -webkit-mask-image: linear-gradient(to right, #000 0 45%, transparent 55% 100%);
+    mask-image: linear-gradient(to right, #000 0 45%, transparent 55% 100%);
+    -webkit-mask-size: 240% 100%;
+    mask-size: 240% 100%;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    animation: ink-reveal 900ms 120ms ease-out both;
+  }
+
+  .speech .speaker .portrait {
+    animation: speaker-nod 520ms 80ms ease-out both;
+  }
+}
+
+@keyframes speech-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes ink-reveal {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes speaker-nod {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  35% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(0.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Engraved portraits sit on a paper mount instead of a bright spotlight disc. */
+.speaker .portrait,
+.figure-card .portrait {
+  border: 2px solid #2f2215;
+  box-shadow: 0 0 0 3px #e9dcbb, 0 0 0 4px #2f2215, 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Small text contrast (redesign) ---------- */
+
+.frame-kicker,
+.kicker {
+  opacity: 1;
+  letter-spacing: 0.12em;
+}
+
+.app-header-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}

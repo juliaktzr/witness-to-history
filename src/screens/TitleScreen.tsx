@@ -56,6 +56,10 @@ export function TitleScreen({ profile, avatarPrefs, onCreate, onContinue, onRese
 
   return (
     <main className="title-screen">
+      <div className="title-art" aria-hidden="true">
+        <span className="title-art-panel title-art-left" />
+        <span className="title-art-panel title-art-right" />
+      </div>
       <div className="title-stars" aria-hidden="true" />
       <Skyline />
       <div className="title-inner">

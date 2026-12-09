@@ -13,6 +13,10 @@ interface Props {
   /** Called when the character finishes walking to a place. */
   onArrive?: (placeId: string) => void
   onOpenFigure: (figureId: string, placeId?: string) => void
+  /** Which era's scenery and building style to draw. */
+  era?: MapEra
+  /** Small title in the map's corner cartouche, for example "Homestead, Pennsylvania · 1892". */
+  caption?: string
 }
 
 const W = 100
@@ -48,89 +52,302 @@ function roadPath(places: MapPlace[]): string {
   return d
 }
 
-/** Generic little buildings. Deliberately simple, so nothing reads as a picture of a specific real place. */
-function PlaceIcon({ kind }: { kind: PlaceKind }) {
-  const wall = '#f3e9d6'
-  const roof = '#7a2e0e'
-  const line = '#3b2f1e'
+export type MapEra = 'colonial' | 'industrial'
+
+const INK = '#2f2215'
+const PAPER = '#f4ead2'
+
+/**
+ * Buildings drawn like the little symbols on an old engraved town plan:
+ * ink outlines, cream walls, hatched roofs. Deliberately generic, so nothing
+ * reads as a picture of a specific real building.
+ */
+function PlaceIcon({ kind, era }: { kind: PlaceKind; era: MapEra }) {
+  const wall = era === 'industrial' ? '#e6cfb0' : PAPER
+  const sw = 0.38
   switch (kind) {
     case 'meeting_house':
     case 'church':
       return (
         <g>
-          <rect x={-4} y={-3} width={8} height={5.5} fill={wall} stroke={line} strokeWidth={0.4} />
-          <polygon points="-4.6,-3 0,-6.2 4.6,-3" fill={roof} stroke={line} strokeWidth={0.4} />
-          <rect x={-0.9} y={-9.5} width={1.8} height={3.6} fill={wall} stroke={line} strokeWidth={0.4} />
-          <polygon points="-1.2,-9.5 0,-11.5 1.2,-9.5" fill={roof} stroke={line} strokeWidth={0.4} />
-          <rect x={-0.8} y={0} width={1.6} height={2.5} fill={line} />
+          <rect x={-4.2} y={-3} width={8.4} height={5.6} fill={wall} stroke={INK} strokeWidth={sw} />
+          <polygon points="-4.8,-3 0,-6.3 4.8,-3" fill="url(#tm-hatch)" stroke={INK} strokeWidth={sw} />
+          <rect x={-1} y={-9.8} width={2} height={3.8} fill={wall} stroke={INK} strokeWidth={sw} />
+          <polygon points="-1.3,-9.8 0,-12.6 1.3,-9.8" fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={sw} />
+          <line x1={0} y1={-12.6} x2={0} y2={-13.8} stroke={INK} strokeWidth={0.3} />
+          {[-2.8, -1.4, 1.4, 2.8].map((x) => (
+            <rect key={x} x={x - 0.35} y={-1.8} width={0.7} height={1.3} fill={INK} />
+          ))}
+          <path d="M-0.8,2.6 v-2 a0.8,0.8 0 0 1 1.6,0 v2 z" fill={INK} />
         </g>
       )
     case 'shop':
     case 'tavern':
+      if (era === 'industrial') {
+        // A plain brick office block with a flat parapet and chimney.
+        return (
+          <g>
+            <rect x={-4.6} y={-4.2} width={9.2} height={6.8} fill={wall} stroke={INK} strokeWidth={sw} />
+            <rect x={-4.6} y={-4.2} width={9.2} height={6.8} fill="url(#tm-brick)" opacity={0.6} />
+            <rect x={-5} y={-5} width={10} height={0.9} fill={INK} />
+            <rect x={2.4} y={-7.2} width={1.2} height={2.3} fill={wall} stroke={INK} strokeWidth={0.3} />
+            {[-3.2, -1.2, 1.2, 3.2].map((x) => (
+              <g key={x}>
+                <rect x={x - 0.45} y={-3.2} width={0.9} height={1.3} fill={INK} />
+                <rect x={x - 0.45} y={-0.9} width={0.9} height={1.3} fill={INK} />
+              </g>
+            ))}
+            <rect x={-0.6} y={0.9} width={1.2} height={1.7} fill={PAPER} stroke={INK} strokeWidth={0.25} />
+          </g>
+        )
+      }
       return (
         <g>
-          <rect x={-4} y={-3} width={8} height={5.5} fill={wall} stroke={line} strokeWidth={0.4} />
-          <polygon points="-4.6,-3 0,-5.5 4.6,-3" fill={roof} stroke={line} strokeWidth={0.4} />
-          <rect x={-4.2} y={-1.4} width={8.4} height={1.2} fill="#c9bfa9" stroke={line} strokeWidth={0.3} />
-          {[-3, -1, 1, 3].map((x) => (
-            <rect key={x} x={x - 0.5} y={-1.4} width={1} height={1.2} fill={roof} />
-          ))}
-          <rect x={-3} y={0.2} width={2} height={1.6} fill="#9ec5d8" stroke={line} strokeWidth={0.3} />
-          <rect x={1} y={0.2} width={1.6} height={2.3} fill={line} />
+          <rect x={-4} y={-3} width={8} height={5.6} fill={wall} stroke={INK} strokeWidth={sw} />
+          <polygon points="-4.6,-3 0,-5.8 4.6,-3" fill="url(#tm-hatch)" stroke={INK} strokeWidth={sw} />
+          <path d="M-4.4,-1.2 h8.8 l-0.6,1 h-7.6 z" fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.25} />
+          <rect x={-3.1} y={0.3} width={2.2} height={1.6} fill={PAPER} stroke={INK} strokeWidth={0.28} />
+          <line x1={-2} y1={0.3} x2={-2} y2={1.9} stroke={INK} strokeWidth={0.2} />
+          <rect x={1} y={0.1} width={1.6} height={2.5} fill={INK} />
+          <rect x={-1} y={-5.1} width={2} height={0.9} fill={PAPER} stroke={INK} strokeWidth={0.22} />
         </g>
       )
     case 'farm':
       return (
         <g>
-          <rect x={-4.5} y={-3} width={9} height={5.5} fill="#a5451d" stroke={line} strokeWidth={0.4} />
-          <polygon points="-5,-3 -3.5,-5.5 3.5,-5.5 5,-3" fill={roof} stroke={line} strokeWidth={0.4} />
-          <rect x={-1.2} y={-0.5} width={2.4} height={3} fill={wall} stroke={line} strokeWidth={0.3} />
-          <line x1={-9} y1={2.2} x2={-5} y2={2.2} stroke={line} strokeWidth={0.4} />
-          <line x1={5} y1={2.2} x2={9} y2={2.2} stroke={line} strokeWidth={0.4} />
-          {[-8.5, -6.5, 6.5, 8.5].map((x) => (
-            <line key={x} x1={x} y1={1} x2={x} y2={3} stroke={line} strokeWidth={0.4} />
+          <rect x={-4.6} y={-3} width={9.2} height={5.6} fill={wall} stroke={INK} strokeWidth={sw} />
+          <rect x={-4.6} y={-3} width={9.2} height={5.6} fill="url(#tm-boards)" opacity={0.7} />
+          <polygon points="-5.1,-3 -3.6,-5.8 3.6,-5.8 5.1,-3" fill="url(#tm-hatch)" stroke={INK} strokeWidth={sw} />
+          <path d="M-1.3,2.6 v-3 h2.6 v3 M-1.3,-0.4 l2.6,3 M1.3,-0.4 l-2.6,3" fill="none" stroke={INK} strokeWidth={0.3} />
+          <path d="M-10,2.4 h5.2 M4.8,2.4 h5.2 M-10,1.2 h5.2 M4.8,1.2 h5.2" stroke={INK} strokeWidth={0.28} />
+          {[-9.6, -7.4, -5.2, 5.2, 7.4, 9.6].map((x) => (
+            <line key={x} x1={x} y1={0.5} x2={x} y2={3} stroke={INK} strokeWidth={0.32} />
           ))}
         </g>
       )
     case 'dock':
       return (
         <g>
-          <ellipse cx={0} cy={2} rx={9} ry={2.6} fill="#9ec5d8" />
-          <rect x={-5} y={-1.5} width={10} height={2.4} fill="#a5451d" stroke={line} strokeWidth={0.4} />
-          {[-3, -1, 1, 3].map((x) => (
-            <line key={x} x1={x} y1={-1.5} x2={x} y2={0.9} stroke={line} strokeWidth={0.3} />
+          <rect x={-5.5} y={-1.6} width={11} height={2.6} fill={wall} stroke={INK} strokeWidth={sw} />
+          {[-4, -2, 0, 2, 4].map((x) => (
+            <line key={x} x1={x} y1={-1.6} x2={x} y2={1} stroke={INK} strokeWidth={0.25} />
           ))}
+          {[-4.6, 4.6].map((x) => (
+            <line key={x} x1={x} y1={1} x2={x} y2={3.4} stroke={INK} strokeWidth={0.45} />
+          ))}
+          <path d="M1.8,-1.6 v-2.2 h2 v2.2" fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.28} />
         </g>
       )
     case 'signpost':
       return (
         <g>
-          <rect x={-0.5} y={-9} width={1} height={12} fill="#6b4a2a" stroke={line} strokeWidth={0.3} />
-          <path d="M-0.5,-8.5 h6.5 l1.6,1.3 l-1.6,1.3 h-6.5 z" fill="#d9c2a0" stroke={line} strokeWidth={0.35} />
-          <path d="M0.5,-5.2 h-6.5 l-1.6,1.3 l1.6,1.3 h6.5 z" fill="#d9c2a0" stroke={line} strokeWidth={0.35} />
-          <circle cx={-3} cy={3} r={1} fill="#8b8b7a" />
-          <circle cx={2.5} cy={3.4} r={0.7} fill="#8b8b7a" />
+          <rect x={-0.45} y={-9} width={0.9} height={12} fill={wall} stroke={INK} strokeWidth={0.3} />
+          <path d="M-0.5,-8.5 h6.5 l1.6,1.3 l-1.6,1.3 h-6.5 z" fill={PAPER} stroke={INK} strokeWidth={0.35} />
+          <path d="M0.5,-5.2 h-6.5 l-1.6,1.3 l1.6,1.3 h6.5 z" fill={PAPER} stroke={INK} strokeWidth={0.35} />
+          <path d="M1.2,-7.2 h4 M-1.2,-3.9 h-4" stroke={INK} strokeWidth={0.2} strokeDasharray="0.5 0.35" />
+          <circle cx={-3} cy={3} r={1} fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.25} />
+          <circle cx={2.5} cy={3.4} r={0.7} fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.25} />
         </g>
       )
     case 'field':
       return (
         <g>
-          <ellipse cx={0} cy={0} rx={9} ry={4} fill="#d9c98a" stroke="#a89a5a" strokeWidth={0.4} />
-          {[-2, 0, 2].map((y) => (
-            <line key={y} x1={-7} y1={y} x2={7} y2={y} stroke="#a89a5a" strokeWidth={0.4} />
-          ))}
+          <rect x={-8} y={-3.5} width={16} height={7} fill="url(#tm-furrow)" stroke={INK} strokeWidth={0.3} transform="rotate(-6)" />
         </g>
       )
+    case 'other':
+      if (era === 'industrial') {
+        // Works gate: two brick piers with an arched sign between them.
+        return (
+          <g>
+            <rect x={-4.6} y={-5} width={1.8} height={7.6} fill={wall} stroke={INK} strokeWidth={sw} />
+            <rect x={2.8} y={-5} width={1.8} height={7.6} fill={wall} stroke={INK} strokeWidth={sw} />
+            <rect x={-4.6} y={-5} width={1.8} height={7.6} fill="url(#tm-brick)" opacity={0.6} />
+            <rect x={2.8} y={-5} width={1.8} height={7.6} fill="url(#tm-brick)" opacity={0.6} />
+            <path d="M-2.8,-3.2 Q0,-6 2.8,-3.2" fill="none" stroke={INK} strokeWidth={0.55} />
+            {[-2, -1, 0, 1, 2].map((x) => (
+              <line key={x} x1={x} y1={-2.4} x2={x} y2={2.6} stroke={INK} strokeWidth={0.25} />
+            ))}
+          </g>
+        )
+      }
+      return <PlaceIcon kind="house" era={era} />
     case 'house':
     default:
       return (
         <g>
-          <rect x={-3.5} y={-2.5} width={7} height={5} fill={wall} stroke={line} strokeWidth={0.4} />
-          <polygon points="-4,-2.5 0,-5.5 4,-2.5" fill={roof} stroke={line} strokeWidth={0.4} />
-          <rect x={-0.8} y={0.3} width={1.6} height={2.2} fill={line} />
+          <rect x={-3.6} y={-2.6} width={7.2} height={5.2} fill={wall} stroke={INK} strokeWidth={sw} />
+          {era === 'industrial' && <rect x={-3.6} y={-2.6} width={7.2} height={5.2} fill="url(#tm-boards)" opacity={0.55} />}
+          <polygon points="-4.1,-2.6 0,-5.7 4.1,-2.6" fill="url(#tm-hatch)" stroke={INK} strokeWidth={sw} />
+          <rect x={1.8} y={-5.4} width={0.9} height={1.6} fill={wall} stroke={INK} strokeWidth={0.25} />
+          <rect x={-2.6} y={-1.3} width={1.3} height={1.2} fill={INK} />
+          <rect x={1.3} y={-1.3} width={1.3} height={1.2} fill={INK} />
+          <rect x={-0.7} y={0.3} width={1.4} height={2.3} fill={INK} />
         </g>
       )
   }
+}
+
+/** One old-map tree: a scalloped crown with hatched shade and a short trunk. */
+function Tree({ x, y, r, era }: { x: number; y: number; r: number; era: MapEra }) {
+  if (era === 'industrial') {
+    // Bare, scrubby trees: the valley was stripped and sooty.
+    return (
+      <g transform={`translate(${x} ${y})`} stroke={INK} strokeWidth={0.22} fill="none">
+        <path d={`M0,${r} V${-r * 0.4} M0,${-r * 0.1} l${-r * 0.6},${-r * 0.6} M0,${r * 0.2} l${r * 0.6},${-r * 0.7} M${-r * 0.3},${-r * 0.4} l${-r * 0.2},${-r * 0.5} M${r * 0.3},${-r * 0.2} l${r * 0.3},${-r * 0.5}`} />
+      </g>
+    )
+  }
+  const bumps = 7
+  let d = ''
+  for (let i = 0; i <= bumps; i++) {
+    const a = (i / bumps) * Math.PI * 2
+    const px = Math.cos(a) * r
+    const py = Math.sin(a) * r * 0.85 - r * 0.2
+    d += i === 0 ? `M${px.toFixed(2)},${py.toFixed(2)}` : ` Q${(Math.cos(a - Math.PI / bumps) * r * 1.35).toFixed(2)},${(Math.sin(a - Math.PI / bumps) * r * 1.15 - r * 0.2).toFixed(2)} ${px.toFixed(2)},${py.toFixed(2)}`
+  }
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <line x1={0} y1={r * 0.4} x2={0} y2={r * 1.15} stroke={INK} strokeWidth={0.32} />
+      <path d={d + ' Z'} fill={PAPER} stroke={INK} strokeWidth={0.26} />
+      <path d={d + ' Z'} fill="url(#tm-hatch)" opacity={0.85} transform={`translate(${(r * 0.35).toFixed(2)} ${(r * 0.12).toFixed(2)}) scale(0.62)`} />
+    </g>
+  )
+}
+
+/** Compass rose in the corner, like the ones on engraved town plans. */
+function Compass({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} stroke={INK} strokeWidth={0.22}>
+      <circle r={3.4} fill="none" />
+      <circle r={2.9} fill="none" strokeDasharray="0.25 0.35" />
+      <polygon points="0,-4.6 0.8,0 0,4.6 -0.8,0" fill={PAPER} />
+      <polygon points="0,-4.6 0.8,0 0,0" fill={INK} />
+      <polygon points="0,4.6 -0.8,0 0,0" fill={INK} />
+      <polygon points="-4.6,0 0,0.7 4.6,0 0,-0.7" fill={PAPER} />
+      <polygon points="4.6,0 0,0.7 0,0" fill={INK} />
+      <text y={-5.2} textAnchor="middle" fontSize={1.9} fill={INK} stroke="none" fontFamily="Georgia, serif" fontStyle="italic">
+        N
+      </text>
+    </g>
+  )
+}
+
+/** Shared ink patterns, paper, and the slightly wobbly "hand-cut" line filter. */
+function MapDefs({ era }: { era: MapEra }) {
+  return (
+    <defs>
+      <radialGradient id="tm-paper" cx="50%" cy="45%" r="75%">
+        <stop offset="0%" stopColor={era === 'industrial' ? '#eadcbf' : '#f3e7cb'} />
+        <stop offset="78%" stopColor={era === 'industrial' ? '#d8c39d' : '#e6d3ab'} />
+        <stop offset="100%" stopColor={era === 'industrial' ? '#bfa57a' : '#cfb486'} />
+      </radialGradient>
+      <pattern id="tm-hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="1" stroke={INK} strokeWidth="0.2" />
+      </pattern>
+      <pattern id="tm-hatch-dense" width="0.6" height="0.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="0.6" stroke={INK} strokeWidth="0.25" />
+      </pattern>
+      <pattern id="tm-furrow" width="1.1" height="1.1" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0.55" x2="1.1" y2="0.55" stroke={INK} strokeWidth="0.16" />
+      </pattern>
+      <pattern id="tm-boards" width="1" height="0.9" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0.9" x2="1" y2="0.9" stroke={INK} strokeWidth="0.12" />
+      </pattern>
+      <pattern id="tm-brick" width="1.6" height="0.8" patternUnits="userSpaceOnUse">
+        <path d="M0,0.8 h1.6 M0.8,0 v0.4 M0,0.4 h1.6 M0.1,0.4 v0.4" stroke="#7a2e0e" strokeWidth="0.1" fill="none" />
+      </pattern>
+      <pattern id="tm-water" width="4" height="1.4" patternUnits="userSpaceOnUse">
+        <path d="M0,0.7 q1,-0.5 2,0 t2,0" fill="none" stroke={INK} strokeWidth="0.14" opacity="0.75" />
+      </pattern>
+      <pattern id="tm-stipple" width="2.2" height="2.2" patternUnits="userSpaceOnUse">
+        <circle cx="0.4" cy="0.5" r="0.14" fill={INK} />
+        <circle cx="1.5" cy="1.6" r="0.11" fill={INK} />
+        <circle cx="1.7" cy="0.4" r="0.08" fill={INK} />
+      </pattern>
+      <filter id="tm-ink" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" />
+        <feDisplacementMap in="SourceGraphic" scale="0.35" />
+      </filter>
+    </defs>
+  )
+}
+
+/** Era scenery drawn behind the road and buildings. Generic, never a specific real place. */
+function Scenery({ era }: { era: MapEra }) {
+  if (era === 'industrial') {
+    const stacks = [9, 13, 17, 21, 29, 33]
+    return (
+      <g filter="url(#tm-ink)">
+        {/* Hills along the top, hatched like contour shading */}
+        <path d="M0,9 C12,3 22,6 32,4 S52,1 64,5 S86,2 100,6 V0 H0 Z" fill="url(#tm-hatch)" stroke={INK} strokeWidth={0.25} opacity={0.8} />
+        {/* The river along the bottom */}
+        <path d="M0,52 C20,49 40,54 60,51 S88,49 100,52 V62 H0 Z" fill="#cdbf9e" />
+        <path d="M0,52 C20,49 40,54 60,51 S88,49 100,52 V62 H0 Z" fill="url(#tm-water)" stroke={INK} strokeWidth={0.35} />
+        {/* Barges */}
+        {[
+          [38, 56.2],
+          [70, 55.4],
+        ].map(([x, y]) => (
+          <g key={x} transform={`translate(${x} ${y})`}>
+            <path d="M-4,0 h8 l-1,1.4 h-6 z" fill={PAPER} stroke={INK} strokeWidth={0.3} />
+            <rect x={-3} y={-0.9} width={6} height={0.9} fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.2} />
+          </g>
+        ))}
+        {/* Railroad along the bank */}
+        <path d="M0,46.5 C25,44.5 55,47.5 100,45" fill="none" stroke={INK} strokeWidth={0.32} />
+        <path d="M0,47.6 C25,45.6 55,48.6 100,46.1" fill="none" stroke={INK} strokeWidth={0.32} />
+        <path d="M0,47 C25,45 55,48 100,45.5" fill="none" stroke={INK} strokeWidth={1.4} strokeDasharray="0.18 1" />
+        {/* The works: long sheds with sawtooth roofs and a row of stacks */}
+        <g>
+          <rect x={5} y={18} width={30} height={8} fill="#e2ceaa" stroke={INK} strokeWidth={0.35} />
+          <path d={`M5,18 ${Array.from({ length: 10 }, () => 'l1.5,-2 l1.5,2').join(' ')}`} fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.3} />
+          <rect x={7} y={26} width={22} height={4.5} fill="#e2ceaa" stroke={INK} strokeWidth={0.35} />
+          <rect x={7} y={26} width={22} height={4.5} fill="url(#tm-boards)" opacity={0.6} />
+          {stacks.map((x) => (
+            <g key={x}>
+              <rect x={x - 0.5} y={7.5} width={1} height={10.5} fill={PAPER} stroke={INK} strokeWidth={0.28} />
+              <path d={`M${x},7.2 c-1.5,-1.5 1,-2.5 -0.5,-4 c-1,-1 2,-1.6 1.2,-3`} fill="none" stroke={INK} strokeWidth={0.18} strokeDasharray="0.4 0.35" opacity={0.7} />
+            </g>
+          ))}
+          <ellipse cx={20} cy={4.5} rx={17} ry={3.2} fill="url(#tm-stipple)" opacity={0.65} />
+        </g>
+        {/* The fence around the works */}
+        <path d="M3.5,15 H40 V33.5 H27.5 M20.5,33.5 H3.5 Z" fill="none" stroke={INK} strokeWidth={0.3} strokeDasharray="0.9 0.35" />
+        {/* Rows of company houses */}
+        {[0, 1, 2].map((row) =>
+          [0, 1, 2, 3, 4].map((col) => {
+            const x = 60 + col * 3.4 + (row % 2) * 1.5
+            const y = 31 + row * 4.2
+            return (
+              <g key={`${row}-${col}`} transform={`translate(${x} ${y})`}>
+                <rect x={-1.2} y={-0.8} width={2.4} height={1.8} fill={PAPER} stroke={INK} strokeWidth={0.22} />
+                <polygon points="-1.4,-0.8 0,-1.9 1.4,-0.8" fill="url(#tm-hatch-dense)" stroke={INK} strokeWidth={0.2} />
+              </g>
+            )
+          }),
+        )}
+        <path d="M57,29.5 H79 M57,33.7 H79 M57,37.9 H79" stroke={INK} strokeWidth={0.15} strokeDasharray="0.6 0.4" opacity={0.6} />
+      </g>
+    )
+  }
+  return (
+    <g filter="url(#tm-ink)">
+      {/* A brook across the top */}
+      <path d="M0,6 C14,10 24,3 38,6 S62,11 74,5 S92,3 100,7 V10 C92,6 82,8 74,8.4 S52,14 38,9 S14,13 0,9.4 Z" fill="#d6caa6" />
+      <path d="M0,6 C14,10 24,3 38,6 S62,11 74,5 S92,3 100,7 V10 C92,6 82,8 74,8.4 S52,14 38,9 S14,13 0,9.4 Z" fill="url(#tm-water)" stroke={INK} strokeWidth={0.3} />
+      {/* The town common around the meeting house */}
+      <ellipse cx={50} cy={29} rx={13} ry={7} fill="none" stroke={INK} strokeWidth={0.25} strokeDasharray="0.5 0.45" />
+      {/* Plowed fields near the farm */}
+      <rect x={62} y={13} width={12} height={7} fill="url(#tm-furrow)" stroke={INK} strokeWidth={0.28} transform="rotate(-8 68 16)" />
+      <rect x={86} y={23} width={11} height={8} fill="url(#tm-furrow)" stroke={INK} strokeWidth={0.28} transform="rotate(12 91 27)" />
+      <rect x={70} y={36} width={14} height={7} fill="url(#tm-furrow)" stroke={INK} strokeWidth={0.28} transform="rotate(-4 77 39)" />
+      {/* Stone walls */}
+      <path d="M58,22 C64,24 70,21 76,24 M60,46 C70,44 80,47 92,44 M2,30 C8,28 12,32 18,30" fill="none" stroke={INK} strokeWidth={0.45} strokeDasharray="0.35 0.4" />
+      {/* Hatched pasture and woods edge */}
+      <path d="M0,54 C10,50 20,56 30,52 S48,57 60,54 V62 H0 Z" fill="url(#tm-hatch)" opacity={0.45} />
+    </g>
+  )
 }
 
 /**
@@ -291,7 +508,7 @@ function useWalker(
   return { pos, walking, facing }
 }
 
-export function TownMap({ map, figures, visited, avatarPlace, avatarPrefs, onArrive, onOpenFigure }: Props) {
+export function TownMap({ map, figures, visited, avatarPlace, avatarPrefs, onArrive, onOpenFigure, era = 'colonial', caption }: Props) {
   const places = map.places
   const { ref, dx } = useNudgedPins([places, figures, visited])
   const roadRef = useRef<SVGPathElement>(null)
@@ -301,7 +518,11 @@ export function TownMap({ map, figures, visited, avatarPlace, avatarPrefs, onArr
   for (let i = 0; i < 26 && trees.length < 18; i++) {
     const x = 3 + rand() * (W - 6)
     const y = 4 + rand() * (H - 8)
-    const clear = places.every((p) => Math.hypot(p.x - x, sy(p.y) - y) > 12)
+    const inScenery =
+      era === 'industrial'
+        ? (x < 43 && y < 35) || y > 43 || (x > 56 && x < 82 && y > 27 && y < 42)
+        : y < 12 || (Math.abs(x - 50) < 14 && Math.abs(y - 29) < 8)
+    const clear = !inScenery && places.every((p) => Math.hypot(p.x - x, sy(p.y) - y) > 12)
     if (clear) trees.push({ x, y, r: 1.6 + rand() * 1.4 })
   }
   const here = walking ? undefined : places.find((p) => p.id === (avatarPlace ?? map.here))
@@ -311,37 +532,39 @@ export function TownMap({ map, figures, visited, avatarPlace, avatarPrefs, onArr
   return (
     <div className="town-map" ref={ref}>
       <svg className="town-map-art" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="tm-ground" cx="50%" cy="45%" r="70%">
-            <stop offset="0%" stopColor="#c9d6a0" />
-            <stop offset="100%" stopColor="#a9bd7c" />
-          </radialGradient>
-        </defs>
-        <rect width={W} height={H} fill="url(#tm-ground)" />
-        {[0, 1, 2, 3].map((i) => (
-          <ellipse key={i} cx={(i * 37 + 11) % W} cy={(i * 23 + 9) % H} rx={14 + i * 3} ry={6 + i} fill="#b7c98b" opacity={0.7} />
-        ))}
-        <path d={roadPath(places)} fill="none" stroke="#8b6b45" strokeWidth={2.8} strokeLinecap="round" />
-        <path ref={roadRef} d={roadPath(places)} fill="none" stroke="#d9c2a0" strokeWidth={1.8} strokeLinecap="round" />
+        <MapDefs era={era} />
+        <rect width={W} height={H} fill="url(#tm-paper)" />
+        <rect width={W} height={H} fill="url(#tm-stipple)" opacity={0.18} />
+        <Scenery era={era} />
+        <g filter="url(#tm-ink)">
+          <path d={roadPath(places)} fill="none" stroke={INK} strokeWidth={2.7} strokeLinecap="round" />
+          <path ref={roadRef} d={roadPath(places)} fill="none" stroke={era === 'industrial' ? '#e4d3b2' : '#efe2c3'} strokeWidth={2.1} strokeLinecap="round" />
+          <path d={roadPath(places)} fill="none" stroke={INK} strokeWidth={0.12} strokeDasharray="0.5 1.6" opacity={0.6} />
+        </g>
         {trees.map((t, i) => (
-          <g key={i}>
-            <circle cx={t.x} cy={t.y} r={t.r} fill="#4f7a3a" />
-            <circle cx={t.x - t.r * 0.4} cy={t.y - t.r * 0.35} r={t.r * 0.6} fill="#6a9a4c" />
-          </g>
+          <Tree key={i} x={t.x} y={t.y} r={t.r} era={era} />
         ))}
         {places.map((p) => (
           <g key={p.id} transform={`translate(${p.x} ${sy(p.y)})`}>
-            <ellipse cx={0} cy={3} rx={7} ry={1.6} fill="#000" opacity={0.12} />
-            <PlaceIcon kind={p.kind} />
+            <ellipse cx={0} cy={3} rx={6.5} ry={1.3} fill="url(#tm-hatch)" opacity={0.6} />
+            <PlaceIcon kind={p.kind} era={era} />
           </g>
         ))}
+        <rect x={0.9} y={0.9} width={W - 1.8} height={H - 1.8} fill="none" stroke={INK} strokeWidth={0.5} />
+        <rect x={1.7} y={1.7} width={W - 3.4} height={H - 3.4} fill="none" stroke={INK} strokeWidth={0.18} />
+        <Compass x={era === 'industrial' ? 92 : 92} y={era === 'industrial' ? 38 : 53} />
         {here && (
           // Ring at the character's feet, so it is centered on them.
           <g transform={`translate(${standPos(here).x} ${(standPos(here).y / 100) * H})`}>
-            <ellipse cx={0} cy={0} rx={3.6} ry={1.3} fill="#4ee85a" fillOpacity={0.3} stroke="#1f8a2a" strokeWidth={0.45} strokeDasharray="1.2 0.8" />
+            <ellipse cx={0} cy={0} rx={3.6} ry={1.3} fill="#7a2e0e" fillOpacity={0.14} stroke="#7a2e0e" strokeWidth={0.4} strokeDasharray="1 0.6" />
           </g>
         )}
       </svg>
+      {caption && (
+        <span className="map-cartouche" aria-hidden="true">
+          {caption}
+        </span>
+      )}
 
       {places.map((p) => (
         // Shifting the label left by x% of its own width keeps any label fully
