@@ -8,7 +8,7 @@ import { ReplyCard } from '../components/ReplyCard'
 import { capitalize, greetingFor, noticePlace, replyName } from '../content/letters'
 import type { LettersContent, Scenario } from '../content/types'
 import { evidenceGroups } from '../engine/evidence'
-import { getReply } from '../engine/letterReply'
+import { getReply, writingOf } from '../engine/letterReply'
 import {
   MAX_CHARS,
   MAX_EVIDENCE,
@@ -194,7 +194,9 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
     setSending(true)
     setView('reply')
     const reply = await getReply(scenario, assignment, sent)
-    onChange({ ...sent, replies: [...sent.replies, reply].slice(0, 2) })
+    // Keep the first version so the reply to a revision can see what changed.
+    const firstSent = sent.replies.length === 0 ? writingOf(sent) : sent.firstSent
+    onChange({ ...sent, firstSent, replies: [...sent.replies, reply].slice(0, 2) })
     setSending(false)
   }
 

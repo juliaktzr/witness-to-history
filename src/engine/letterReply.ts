@@ -21,6 +21,17 @@ export interface ReplyRequest {
   reasons?: string[]
   evidence: string[]
   previousReply?: string
+  /** Round 2 only: the student's first version, as it was sent in round 1. */
+  previousText?: string
+}
+
+/**
+ * The student's writing as one block of text: greeting and body for a letter,
+ * or the labeled fields for a notice. No sign-off and no name.
+ */
+export function writingOf(draft: LetterDraft): string {
+  if ((draft.form ?? 'letter') === 'letter') return `${draft.greeting.trim()}\n\n${draft.body.trim()}`
+  return [`HEADLINE: ${draft.headline.trim()}`, `SLOGAN: ${draft.slogan.trim()}`, ...draft.reasons.map((r, i) => `REASON ${i + 1}: ${r.trim()}`)].join('\n')
 }
 
 export function buildRequest(scenario: Scenario, draft: LetterDraft): ReplyRequest {
@@ -30,13 +41,14 @@ export function buildRequest(scenario: Scenario, draft: LetterDraft): ReplyReque
   const req: ReplyRequest = { scenarioId: scenario.id, assignmentId: draft.assignmentId, form, round, evidence }
   if (form === 'letter') {
     // Greeting and body only. The sign-off and the student's name stay in the browser.
-    req.text = `${draft.greeting.trim()}\n\n${draft.body.trim()}`
+    req.text = writingOf(draft)
   } else {
     req.headline = draft.headline.trim()
     req.slogan = draft.slogan.trim()
     req.reasons = draft.reasons.map((r) => r.trim())
   }
   if (round === 2 && draft.replies[0]) req.previousReply = draft.replies[0].text
+  if (round === 2 && draft.firstSent) req.previousText = draft.firstSent
   return req
 }
 
