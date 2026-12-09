@@ -167,6 +167,16 @@ export default function App() {
     else stop()
   }, [enabled, screenKey, speak, stop])
 
+  // Each new screen starts at the top and fades in gently. Opacity only (no transform),
+  // so fixed bars inside the screen never jump. Skipped when the student prefers less motion.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const main = document.querySelector('main')
+    if (!main || typeof main.animate !== 'function') return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    main.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' })
+  }, [screenKey])
+
   // Read a dialog (source record or question) when it opens; go back to silence when it closes.
   useEffect(() => {
     if (!enabled) return
