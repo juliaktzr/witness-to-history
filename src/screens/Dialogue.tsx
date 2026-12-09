@@ -1,4 +1,5 @@
 import type React from 'react'
+import { useState } from 'react'
 import { ChoiceButton } from '../components/ChoiceButton'
 import { ContentImage } from '../components/ContentImage'
 import { ContentText } from '../components/ContentText'
@@ -17,6 +18,8 @@ interface Props {
 export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Props) {
   const figure = scenario.figures.find((f) => f.id === figureId)
   const node = scenario.dialogue[nodeId]
+  // Which line the student tapped to show in full (resets on each new line).
+  const [skipped, setSkipped] = useState<string | null>(null)
 
   if (!figure || !node) {
     // The validator should prevent this; keep a safe exit anyway.
@@ -26,6 +29,8 @@ export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Prop
       </Frame>
     )
   }
+
+  const wordCount = (node.text ?? '').split(/\s+/).filter(Boolean).length
 
   return (
     <Frame
@@ -45,13 +50,19 @@ export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Prop
         )
       }
     >
-      <div className="speech" key={nodeId}>
+      <div
+        className={`dialogue-reveal ${skipped === nodeId ? 'reveal-skip' : ''}`}
+        key={nodeId}
+        style={{ '--words': Math.min(wordCount, 70) } as React.CSSProperties}
+      >
+      <div className="speech">
         <div className="speaker">
           <ContentImage image={figure.portrait} label={`portrait of ${figure.name}`} className="portrait" />
           <span className="speaker-plinth" aria-hidden="true" />
         </div>
-        <div className="speech-bubble">
-          <ContentText value={node.text} label="what they say" className="lead" terms />
+        {/* Tapping the speech shows the whole line at once. */}
+        <div className="speech-bubble" onClick={() => setSkipped(nodeId)}>
+          <ContentText value={node.text} label="what they say" className="lead" terms revealWords />
           <SourceList ids={node.sources} scenario={scenario} />
         </div>
       </div>
@@ -70,6 +81,7 @@ export function Dialogue({ scenario, figureId, nodeId, onChoice, onLeave }: Prop
       ) : (
         <p className="muted">That is all {figure.name} has to say for now. Head back to town to meet someone else.</p>
       )}
+      </div>
     </Frame>
   )
 }
