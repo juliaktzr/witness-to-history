@@ -7,6 +7,7 @@ import { LetterArtifact } from '../components/LetterArtifact'
 import { ReplyCard } from '../components/ReplyCard'
 import { capitalize, greetingFor, noticePlace, replyName } from '../content/letters'
 import type { LettersContent, Scenario } from '../content/types'
+import { reasonHint, starterUsed } from '../engine/hints'
 import { evidenceGroups } from '../engine/evidence'
 import { getReply, writingOf } from '../engine/letterReply'
 import {
@@ -74,7 +75,7 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
   const [sealing, setSealing] = useState(false)
   const bodyRef = useRef<HTMLTextAreaElement>(null)
   const reasonRefs = useRef<(HTMLTextAreaElement | null)[]>([])
-  const lastReason = useRef(0)
+  const [openHint, setOpenHint] = useState<number | null>(null)
 
   // The random draw: once per student per scenario, saved right away so a refresh shows the same one.
   useEffect(() => {
@@ -427,6 +428,8 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
                   type="button"
                   className="starter"
                   aria-label={`Insert: ${s}`}
+                  disabled={starterUsed(s, draft.body)}
+                  title={starterUsed(s, draft.body) ? 'Already used. Delete it from your letter to use it again.' : undefined}
                   onClick={() => insertStarter(s, bodyRef.current, draft.body, (v) => update({ body: v }))}
                 >
                   {s}
@@ -470,31 +473,49 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
               value={draft.slogan}
               onChange={(e) => update({ slogan: e.target.value })}
             />
-            <div className="starters" role="group" aria-label="Sentence starters for your reasons">
-              {noticeStarters.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className="starter"
-                  aria-label={`Insert: ${s}`}
-                  onClick={() => {
-                    const i = lastReason.current
-                    insertStarter(s, reasonRefs.current[i], draft.reasons[i], (v) => {
-                      const reasons = [...draft.reasons] as LetterDraft['reasons']
-                      reasons[i] = v
-                      update({ reasons })
-                    })
-                  }}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
             {draft.reasons.map((r, i) => (
               <div key={i} className="reason-field">
                 <label className="field-label" htmlFor={`notice-reason-${i}`}>
                   Reason {i + 1}
                 </label>
+                <div className="starters" role="group" aria-label={`Sentence starters for reason ${i + 1}`}>
+                  {noticeStarters.map((s) => {
+                    const used = noticeStarters.some((x) => starterUsed(x, r))
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        className="starter"
+                        aria-label={`Insert into reason ${i + 1}: ${s}`}
+                        disabled={used}
+                        title={used ? 'This reason already has a starter. Delete it to pick a different one.' : undefined}
+                        onClick={() =>
+                          insertStarter(s, reasonRefs.current[i], r, (v) => {
+                            const reasons = [...draft.reasons] as LetterDraft['reasons']
+                            reasons[i] = v
+                            update({ reasons })
+                          })
+                        }
+                      >
+                        {s}
+                      </button>
+                    )
+                  })}
+                  <button
+                    type="button"
+                    className="starter starter-hint"
+                    aria-expanded={openHint === i}
+                    aria-controls={`notice-hint-${i}`}
+                    onClick={() => setOpenHint(openHint === i ? null : i)}
+                  >
+                    <span aria-hidden="true">💡</span> {openHint === i ? 'Hide hint' : 'Hint'}
+                  </button>
+                </div>
+                {openHint === i && (
+                  <p id={`notice-hint-${i}`} className="reason-hint" role="status">
+                    {reasonHint(scenario, talkLog, i)}
+                  </p>
+                )}
                 <textarea
                   id={`notice-reason-${i}`}
                   ref={(el) => {
@@ -502,9 +523,6 @@ export function Write({ scenario, draft, onChange, talkLog, playerName, onSealed
                   }}
                   rows={2}
                   value={r}
-                  onFocus={() => {
-                    lastReason.current = i
-                  }}
                   onChange={(e) => {
                     const reasons = [...draft.reasons] as LetterDraft['reasons']
                     reasons[i] = e.target.value

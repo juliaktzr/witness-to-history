@@ -5816,9 +5816,33 @@ details.assignment-card[open] > summary {
   cursor: pointer;
 }
 
-.starter:hover {
+.starter:hover:not(:disabled) {
   border-style: solid;
   border-color: var(--gold, var(--accent));
+}
+
+/* A starter already in the box: grayed out until the student deletes it. */
+.starter:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.starter-hint {
+  border-style: solid;
+  border-color: var(--gold, var(--accent));
+  font-weight: 600;
+}
+
+.reason-hint {
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--gold, var(--accent));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gold, var(--accent)) 12%, transparent);
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 .signoff-name {
