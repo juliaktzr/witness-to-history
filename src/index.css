@@ -6248,3 +6248,82 @@ details.assignment-card[open] > summary {
     font-size: 0.8rem;
   }
 }
+
+/* ==========================================================================
+   Demo polish layer (Dec 2026). Shared tokens plus small fixes. Last in the
+   file so it wins the cascade. Screen only, so the printed summary is untouched.
+   ========================================================================== */
+
+:root {
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /* Shadows */
+  --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.35);
+  /* Sizes */
+  --tap: 44px;
+  --btn-min-h: 3rem;
+  /* Motion */
+  --dur-fast: 140ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media screen {
+  /* Phone: the pose row scrolls inside itself instead of widening the page.
+     A fieldset is min-content wide by default, which pushed the page sideways. */
+  .sticker-row {
+    min-inline-size: 0;
+    min-width: 0;
+  }
+
+  /* Phone: the six-step journey tracker fit with 10px to spare too few. */
+  @media (max-width: 36rem) {
+    .journey {
+      gap: var(--space-1);
+      padding: var(--space-1);
+    }
+
+    .journey-step {
+      padding-left: 0.15rem;
+      padding-right: 0.15rem;
+    }
+
+    .journey-step.is-current {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+}
+
+@media screen {
+  /* The seal flying off the assignment envelope no longer nudges the page sideways on phones. */
+  .assignment-reveal {
+    overflow-x: clip;
+  }
+
+  /* Very narrow phones: the header title was squeezed to three lines and ran under the
+     player chip. Hide it visually there (still read by screen readers); the buttons stay. */
+  @media (max-width: 26rem) {
+    .app-header-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .app-header-actions {
+      margin-left: auto;
+    }
+  }
+}
