@@ -6680,24 +6680,16 @@ details.assignment-card[open] > summary {
 }
 
 /* ---------- Dialogue feel (redesign) ----------
-   Each new line is "written in": the speech card settles in and the words
-   are revealed left to right like ink, the portrait gives a small nod, and
-   the reply choices follow. All of it is skipped under reduced motion. */
+   Each new line is spoken: the speech card settles in, the words appear one
+   after another, the portrait gives a small nod, and the reply choices
+   follow once the line is nearly done. Tapping the line shows it all at
+   once. All of it is skipped under reduced motion. */
 
 @media (prefers-reduced-motion: no-preference) {
   .speech .speech-bubble {
     animation: speech-settle 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .speech .speech-bubble .lead {
-    -webkit-mask-image: linear-gradient(to right, #000 0 45%, transparent 55% 100%);
-    mask-image: linear-gradient(to right, #000 0 45%, transparent 55% 100%);
-    -webkit-mask-size: 240% 100%;
-    mask-size: 240% 100%;
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-    animation: ink-reveal 900ms 120ms ease-out both;
-  }
 
   .speech .speaker .portrait {
     animation: speaker-nod 520ms 80ms ease-out both;
@@ -6708,17 +6700,6 @@ details.assignment-card[open] > summary {
   from {
     opacity: 0;
     transform: translateY(6px);
-  }
-}
-
-@keyframes ink-reveal {
-  from {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-  }
-  to {
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
   }
 }
 
@@ -6796,4 +6777,45 @@ details.assignment-card[open] > summary {
   background: #fbf3e1;
   color: #2f2215;
   border-color: #c9a25a;
+}
+
+/* ---------- Word-by-word dialogue ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-words .reveal-word {
+    display: inline-block;
+    animation: word-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    /* About 16 words a second, starting just after the card settles. */
+    animation-delay: calc(180ms + var(--w) * 60ms);
+  }
+
+  /* Choices and the end-of-conversation line wait for the words. */
+  .dialogue-reveal .section-heading,
+  .dialogue-reveal .choice-list li,
+  .dialogue-reveal > .muted,
+  .dialogue-reveal .sources {
+    animation: word-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(260ms + var(--words) * 60ms + var(--i, 0) * 70ms);
+  }
+
+  /* Tap to show everything now. */
+  .reveal-skip .reveal-words .reveal-word,
+  .reveal-skip .section-heading,
+  .reveal-skip .choice-list li,
+  .reveal-skip > .muted,
+  .reveal-skip .sources {
+    animation: none;
+  }
+
+  .dialogue-reveal .speech-bubble {
+    cursor: pointer;
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+    filter: blur(2px);
+  }
 }
