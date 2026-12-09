@@ -80,9 +80,9 @@ export default function App() {
   const [letter, setLetter] = useState<LetterDraft | null>(null)
   const [answers, setAnswers] = useState<Answers>({})
   // The "keep a journal" tip shows at the start of each era until the student opens the journal or taps Got it.
-  const [journalTipDone, setJournalTipDone] = useState(false)
+  const [, setJournalTipDone] = useState(false)
   // The "saving to your journal" pop-out shows during the first conversation of each era until dismissed.
-  const [savingTipDone, setSavingTipDone] = useState(false)
+  const [, setSavingTipDone] = useState(false)
   const [profile, setProfile] = useState<PlayerProfile | null>(loadProfile)
   const [stage, setStage] = useState<Stage>('title')
   const openSource = openSourceId ? scenario?.sources[openSourceId] : undefined
@@ -391,17 +391,9 @@ export default function App() {
       startOverItem,
     ]
   }
-  // During the first conversation of the era, the Journal button pops out a note that the talk is being saved.
-  // It replaces the intro tip there; both stop once the student opens the journal or taps Got it.
-  const talksStarted = state.talkLog.filter((e) => e.kind === 'start').length
-  const firstTalk = screen.kind === 'dialogue' && talksStarted === 1 ? screen.figureId : null
-  const firstTalkName = firstTalk ? scenario?.figures.find((f) => f.id === firstTalk)?.name : undefined
-  let journalTip: 'intro' | { saving: string } | null = null
-  if (scenario && screen.kind !== 'era-select') {
-    if (firstTalkName && !savingTipDone) journalTip = { saving: firstTalkName }
-    // The intro tip only leads up to the first conversation; after that the saving note has done its job.
-    else if (!journalTipDone && talksStarted === 0) journalTip = 'intro'
-  }
+  // The Journal button's pop-out tips ("Keep a journal!" and "Saving to your journal") are turned off:
+  // the recap cards after the Briefing and People already point students to the journal.
+  const journalTip: 'intro' | { saving: string } | null = null
   const menuIndicator = enabled ? 'Read aloud is on' : undefined
 
   return (
