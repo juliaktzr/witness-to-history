@@ -214,10 +214,8 @@ export default function App() {
       if (state.furthest < prev.furthest || prev.scenarioId !== (scenarioId ?? null)) setRecapStep(null)
       return
     }
-    const left = JOURNEY[prev.furthest]
-    // Only twice per playthrough, so it doesn't nag: after the Briefing (with its primary sources)
-    // and after the People chapter. Write, Vote and Outcome no longer offer one.
-    setRecapStep(left === 'briefing' || left === 'people' ? left : null)
+    // Recap cards are turned off (Dec 10): they interrupted play. Students take notes in the journal instead.
+    setRecapStep(null)
   }, [scenarioId, state.furthest])
 
   async function addRecap(step: RecapStep): Promise<string[]> {
